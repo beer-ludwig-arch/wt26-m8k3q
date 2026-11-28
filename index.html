@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f4f5f7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9D%84%3C/text%3E%3C/svg%3E">
+<title>Winter Trip 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: calm plan cards (location timeline + notes) -> one total per plan, cheapest first -> folded details */
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --fg:#1f2430; --muted:#6b7280; --line:#e3e5e9; --accent:#2c4f80;
+  --est:#fbf3df; --est-fg:#7a5f1c;
+  --c-regensburg:#7f93ad; --c-dus:#4f6a91; --c-bkk:#d29b52; --c-krabi:#4fa392; --c-seoul:#6c70b0; --c-pq:#3e93a8; --c-open:transparent; --sun:#e3a12c; --snow:#4f86c2; --c-flight:#cdd1d8;
+  --on-c:#ffffff;
+  --display:"Cormorant Garamond", Garamond, Georgia, serif;
+  --body:"Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15171c; --surface:#1d2027; --fg:#e8e9ed; --muted:#9aa0ab; --line:#2d313a; --accent:#9fb6d6;
+  --est:#3a3320; --est-fg:#e6cf8d; --c-regensburg:#6f7b8b; --c-dus:#55647a; --c-bkk:#9c8158; --c-krabi:#628479; --c-seoul:#666a8c; --c-pq:#3a7a8a; --c-flight:#3d424d; --on-c:#f4f5f7; --sun:#e3b45a; --snow:#8fb0d6; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#15171c; --surface:#1d2027; --fg:#e8e9ed; --muted:#9aa0ab; --line:#2d313a; --accent:#9fb6d6;
+  --est:#3a3320; --est-fg:#e6cf8d; --c-regensburg:#6f7b8b; --c-dus:#55647a; --c-bkk:#9c8158; --c-krabi:#628479; --c-seoul:#666a8c; --c-pq:#3a7a8a; --c-flight:#3d424d; --on-c:#f4f5f7; --sun:#e3b45a; --snow:#8fb0d6; color-scheme:dark }
+body{font-variant-numeric:lining-nums;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding-block:40px 72px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:44px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:2.8rem;font-weight:500} h2{font-size:1.7rem;font-weight:500} h3{font-size:1.7rem;font-weight:600}
+p{margin:0}
+.muted{color:var(--muted)}
+.eyebrow{font-family:var(--display);font-style:italic;font-size:1.1rem;color:var(--muted)}
+.duo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--muted)}
+.duo .amp{color:var(--accent)} .duo .pal{flex:none}
+header{display:grid;gap:6px}
+.plans{display:grid;gap:16px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:16px}
+.plan-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tag{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--accent);flex-basis:100%}
+.meet{font-size:.85rem;color:var(--muted);margin-top:2px}
+.tl-wrap{overflow-x:auto}
+.tl{min-width:540px;display:grid;gap:6px}
+.lane,.axis{display:grid;grid-template-columns:74px repeat(20,minmax(0,1fr));column-gap:2px;align-items:center}
+.who{font-size:.8rem;color:var(--muted)}
+.seg{height:26px;border-radius:4px;color:var(--on-c);font-size:.74rem;font-weight:500;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;padding:0 4px;min-width:0}
+.seg.flight{background:var(--c-flight);color:var(--muted);font-size:.7rem}
+.seg.open{border:1.5px dashed var(--muted);color:var(--muted);background:transparent}
+.axis{font-size:.68rem;color:var(--muted)}
+.axis span{text-align:center;white-space:nowrap}
+.axis .hi{color:var(--fg);font-weight:600}
+.axis span:last-child{justify-self:end;text-align:right}
+.below{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;font-size:.86rem}
+.below ul{margin:0;padding-left:16px;display:grid;gap:2px;color:var(--muted)}
+.below .k{font-family:var(--display);font-style:italic;font-size:1.05rem;color:var(--fg);margin-bottom:2px}
+.facts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);justify-items:center;gap:12px;padding:12px 0;border-block:1px solid var(--line)}
+.fact{display:flex;align-items:center;gap:10px}
+.fact svg{flex:none}
+.fact b{font-variant-numeric:lining-nums tabular-nums;font-family:var(--display);font-size:1.6rem;font-weight:600;line-height:1}
+.fact span{font-size:.8rem;color:var(--muted);line-height:1.3;white-space:nowrap}
+.ico-sun{color:var(--sun)} .ico-snow{color:var(--snow)} .ico-heart{color:var(--accent)}
+.q{grid-column:1/-1;border-left:2px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;padding:10px 14px}
+.q p{color:var(--fg)}
+/* costs */
+.bars{display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 150px;gap:14px;align-items:center}
+.bar-label{font-weight:500}
+.bar{height:14px;border-radius:7px;background:var(--line);display:flex;overflow:hidden}
+.bar .b{background:var(--pc)} .bar .o{background:repeating-linear-gradient(135deg,var(--pc) 0 3px,transparent 3px 6px);opacity:.7}
+.bar-val{text-align:right;font-variant-numeric:tabular-nums}
+.bar-val b{font-family:var(--display);font-size:1.15rem;font-weight:600;display:block}
+.bar-val small{color:var(--muted);font-size:.72rem}
+/* details */
+.appendix{display:grid;gap:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px}
+summary{cursor:pointer;padding:12px 18px;font-weight:500}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tw{overflow-x:auto;padding:0 18px 16px}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:640px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.est td{background:var(--est)} .tag-est{font-size:.66rem;font-weight:700;color:var(--est-fg)}
+tr.opt td{color:var(--muted)}
+tr.sum td{font-weight:600;border-bottom:none}
+@media (max-width:560px){ .wrap{padding-block:24px 48px;gap:32px} h3{font-size:1.45rem} .tag{font-size:1.05rem}
+ .tl{min-width:0} .lane,.axis{grid-template-columns:52px repeat(20,minmax(0,1fr));column-gap:1px} .seg{font-size:.62rem;padding:0 2px;height:24px} .seg.flight{font-size:.58rem} .axis{font-size:.6rem} .who{font-size:.7rem}
+ .fact b{font-size:1.35rem} .fact{gap:8px} .duo{font-size:1.15rem} summary{padding:12px 14px} .tw{padding:0 10px 12px}
+ .below{grid-template-columns:1fr} .wrap>*,.plans>*,.plan>*{min-width:0} .fact span{white-space:normal} .facts{gap:12px 10px}
+ .seg{display:block;text-align:center;line-height:24px;text-overflow:ellipsis} .facts{grid-auto-flow:row;grid-template-columns:1fr 1fr;justify-items:center}  .bar-row{grid-template-columns:minmax(0,1fr) auto} .bar-val small{white-space:nowrap} .bar-row .bar{grid-column:1/-1;grid-row:2} h1{font-size:1.7rem} .plan{padding:16px} }
+
+/* centering */
+header{justify-items:center;text-align:center}
+section>h2,section>h2+p.muted{text-align:center}
+.plan-head{justify-content:center;text-align:center}
+.q{text-align:center;border-left:none;border-top:2px solid var(--accent);border-radius:0 0 8px 8px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%} body{margin:0}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <h1>Winter Trip 2026</h1>
+  <div class="duo"><svg class="pal" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6q-1-4 2-4M20 6q2-3 4-2" stroke="#d9a62e" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="22" r="15" fill="#f4cf5d"/><circle cx="14" cy="20" r="1.8" fill="#3b2a20"/><circle cx="26" cy="20" r="1.8" fill="#3b2a20"/><path d="M17.6 24.2h4.8L20 27.4z" fill="#e8893a"/><circle cx="10.5" cy="25" r="2.3" fill="#e89a95" opacity=".6"/><circle cx="29.5" cy="25" r="2.3" fill="#e89a95" opacity=".6"/><path d="M5.5 25q-3 1-2 4" stroke="#e3b743" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M34.5 25q3 1 2 4" stroke="#e3b743" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Minjinni</span><span class="amp">&amp;</span><span>Ludwig</span><svg class="pal" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="10" r="6" fill="#b98a62"/><circle cx="31" cy="10" r="6" fill="#b98a62"/><circle cx="9" cy="10" r="3" fill="#e8c9a8"/><circle cx="31" cy="10" r="3" fill="#e8c9a8"/><circle cx="20" cy="22" r="15" fill="#c99a70"/><ellipse cx="20" cy="27" rx="7" ry="5.5" fill="#efd8bf"/><circle cx="14" cy="20" r="1.8" fill="#3b2a20"/><circle cx="26" cy="20" r="1.8" fill="#3b2a20"/><ellipse cx="20" cy="25.2" rx="2.2" ry="1.5" fill="#3b2a20"/><path d="M18 28.3q2 1.6 4 0" stroke="#3b2a20" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="10.5" cy="25" r="2.3" fill="#e89a95" opacity=".55"/><circle cx="29.5" cy="25" r="2.3" fill="#e89a95" opacity=".55"/></svg></div>
+</header>
+
+<section style="display:grid;gap:14px">
+  <h2>The plans</h2>
+  <div class="plans" id="plans"></div>
+</section>
+
+<section style="display:grid;gap:16px">
+  <h2>Total cost for both</h2>
+  <p class="muted" style="font-size:.85rem">Flights, stays, food and activities. Cheapest first. Striped = optional extra.</p>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section class="appendix">
+  <h2>Details</h2>
+  <p class="muted" style="font-size:.85rem">Shaded = estimate. All else checked 28 Nov 2026 on Google Flights, Booking.com and Airbnb.</p>
+  <div id="detail"></div>
+  <details><summary>All flights checked</summary><div class="tw"><table id="flights"></table></div></details>
+  <details><summary>All hotels and Airbnbs checked</summary><div class="tw"><table id="hotels"></table></div></details>
+</section>
+</div>
+
+<script>
+const DATA = {"options": [{"id": "G", "name": "Germany", "tag": "Christmas with Ludwig's parents, discovering Düsseldorf and maybe a city trip", "color": "ger", "meet": "Ludwig picks Minjinni up at Munich airport · 22 Dec", "together": 11, "stays": [["Regensburg", 4, "cold", "0 to 4 °C"], ["Düsseldorf / trip", 6, "cold", "0 to 5 °C"]], "mflight": "Business · 1 stop", "lanes": {"Ludwig": [[0, 8, "Regensburg", ""], [8, 15, "Open", "City trip?"], [15, 20, "Düsseldorf", ""]], "Minjinni": [[0, 4, "Bangkok", ""], [4, 5, "Flight", "Business Bangkok → Munich", "22 Dec"], [5, 8, "Regensburg", ""], [8, 15, "Open", "City trip?"], [15, 16, "Flight", "Business Munich → Bangkok", "2 Jan"]]}, "notes": ["Christmas at Ludwig's family home in Regensburg, with Leo"], "question": "26 Dec – 1 Jan: Düsseldorf, or a city trip close to Munich (Salzburg, Prague, Vienna)?", "optional": [1048, 1074], "items": [{"cat": "Flight", "item": "Minjinni: BKK–MUC–BKK, business", "detail": "Finnair, 1 stop Helsinki (45 min), Dec 22 08:00 → 17:55, back Jan 2 (THAI nonstop €3,497)", "who": "Minjinni", "amt": 2682, "src": "Google Flights", "status": "Checked"}, {"cat": "Transport", "item": "Ludwig: train DUS–Regensburg and back", "detail": "Deutsche Bahn", "who": "Ludwig", "amt": 150, "src": "Estimate", "status": "Estimate"}, {"cat": "Stay", "item": "Regensburg", "detail": "Family home", "who": "Both", "amt": 0, "src": "—", "status": "Checked"}, {"cat": "Daily", "item": "Food, transport, activities", "detail": "Regensburg: at home, rest €100/day", "who": "Both", "amt": 700, "src": "Estimate", "status": "Estimate"}, {"cat": "Optional", "item": "City trip: Salzburg, 3 nights (not in total)", "detail": "Hotel Frauenschuh, 4-star, 9.1/10, €948 + train ~€100", "who": "Both", "amt": 1048, "src": "Booking.com", "status": "Estimate"}, {"cat": "Optional", "item": "City trip: Prague, 3 nights (not in total)", "detail": "Botanique Hotel, 4-star, 9.2/10, €954 + train/bus ~€120", "who": "Both", "amt": 1074, "src": "Booking.com", "status": "Estimate"}, {"cat": "Optional", "item": "Or Düsseldorf (not in total)", "detail": "Train Regensburg–DUS–MUC for 2, ~€300", "who": "Both", "amt": 300, "src": "Estimate", "status": "Estimate"}], "travel": 2832, "daily": 700, "total": 3532, "checked_share": 0}, {"id": "PQ", "name": "Phu Quoc + Bangkok", "tag": "Christmas on a Vietnamese island, then New Year in Bangkok", "color": "pq", "meet": "Meet in Phu Quoc · 22 Dec", "together": 14, "stays": [["Phu Quoc", 4, "warm", "24 to 31 °C"], ["Bangkok", 10, "warm", "25 to 32 °C"]], "mflight": "1 h 20 nonstop", "lanes": {"Ludwig": [[0, 3, "Regensburg", ""], [3, 4, "Flight", "Munich → Phu Quoc", "21 Dec"], [4, 8, "Phu Quoc", ""], [8, 9, "Flight", "Phu Quoc → Bangkok, together", "26 Dec"], [9, 18, "Bangkok", ""], [18, 19, "Flight", "Bangkok → Munich", "5 Jan"]], "Minjinni": [[0, 4, "Bangkok", ""], [4, 5, "Flight", "Bangkok → Phu Quoc", "22 Dec"], [5, 8, "Phu Quoc", ""], [8, 9, "Flight", "Phu Quoc → Bangkok, together", "26 Dec"], [9, 20, "Bangkok", ""]]}, "notes": ["4 nights at Sheraton Phu Quoc, 5-star on the beach", "Rest of Bangkok at home"], "question": "One night at a special hotel for New Year's Eve, e.g. The Standard, Mahanakhon (skyline view)?", "optional": [570, 714], "items": [{"cat": "Flight", "item": "Ludwig: MUC–PQC one way, economy", "detail": "Vietnam Airlines, 1 stop Hanoi (2 h 30), Dec 21, lands 09:15", "who": "Ludwig", "amt": 878, "src": "Google Flights", "status": "Checked"}, {"cat": "Flight", "item": "Ludwig: PQC–BKK one way, economy", "detail": "Dec 26, nonstop", "who": "Ludwig", "amt": 80, "src": "Estimate", "status": "Estimate"}, {"cat": "Flight", "item": "Ludwig: BKK–MUC one way, economy", "detail": "Oman Air, 1 stop Muscat (2 h 30), Jan 5 (THAI nonstop €893)", "who": "Ludwig", "amt": 722, "src": "Google Flights", "status": "Checked"}, {"cat": "Transport", "item": "Ludwig: trains DUS–Regensburg–MUC, MUC–DUS", "detail": "Deutsche Bahn", "who": "Ludwig", "amt": 150, "src": "Estimate", "status": "Estimate"}, {"cat": "Flight", "item": "Minjinni: BKK–PQC–BKK, economy", "detail": "Sun PhuQuoc Airways nonstop, Dec 22 → Dec 26 (Dec 22–29 fare)", "who": "Minjinni", "amt": 144, "src": "Google Flights", "status": "Estimate"}, {"cat": "Stay", "item": "Sheraton Phu Quoc Long Beach, 4 nights", "detail": "5-star beachfront, 9.1/10, Dec 22–26", "who": "Both", "amt": 1745, "src": "Booking.com", "status": "Checked"}, {"cat": "Stay", "item": "Christmas Eve gala dinner", "detail": "Often compulsory at resorts", "who": "Both", "amt": 200, "src": "Estimate", "status": "Estimate"}, {"cat": "Optional", "item": "New Year's Eve night at a special hotel (not in total)", "detail": "The Standard, Mahanakhon, skyline view, €714 (W Bangkok €570), Dec 31 – Jan 1", "who": "Both", "amt": 714, "src": "Booking.com", "status": "Checked"}, {"cat": "Stay", "item": "Other Bangkok nights", "detail": "Home in Bangkok", "who": "Both", "amt": 0, "src": "—", "status": "Checked"}, {"cat": "Daily", "item": "Food, transport, activities", "detail": "Phu Quoc €60/day, Bangkok €40/day for two, Ludwig alone €15/day", "who": "Both", "amt": 655, "src": "Estimate", "status": "Estimate"}], "travel": 3919, "daily": 655, "total": 4574, "checked_share": 0}, {"id": "K", "name": "Bangkok + Krabi", "tag": "Beach Christmas, New Year's Eve in Bangkok at a special hotel", "color": "krabi", "meet": "Meet in Bangkok · 22 Dec", "together": 15, "stays": [["Krabi", 3, "warm", "24 to 32 °C"], ["Bangkok", 12, "warm", "25 to 32 °C"]], "mflight": "1 h 20 to Krabi", "lanes": {"Ludwig": [[0, 3, "Regensburg", ""], [3, 4, "Flight", "Munich → Bangkok", "21 Dec"], [4, 5, "Bangkok", ""], [5, 8, "Krabi", ""], [8, 9, "Flight", "Krabi → Bangkok, together", "26 Dec"], [9, 19, "Bangkok", ""], [19, 20, "Flight", "Bangkok → Munich", "6 Jan"]], "Minjinni": [[0, 5, "Bangkok", ""], [5, 8, "Krabi", ""], [8, 9, "Flight", "Krabi → Bangkok, together", "26 Dec"], [9, 20, "Bangkok", ""]]}, "extra_flights": [[5, "23 Dec", "Together: Bangkok → Krabi"]], "notes": ["3 nights at Railay Bay Resort, 5-star on Railay beach (boat transfer)", "Rest of Bangkok at home"], "question": "One night at a special hotel for New Year's Eve, e.g. The Standard, Mahanakhon (skyline view)?", "optional": [570, 714], "items": [{"cat": "Flight", "item": "Ludwig: MUC–BKK–MUC, economy", "detail": "Gulf Air, 1 stop Bahrain (3 h 55), Dec 21 → Jan 6, lands 09:20 (THAI nonstop €2,028)", "who": "Ludwig", "amt": 1575, "src": "Google Flights", "status": "Checked"}, {"cat": "Transport", "item": "Ludwig: trains DUS–Regensburg–MUC, MUC–DUS", "detail": "Deutsche Bahn", "who": "Ludwig", "amt": 150, "src": "Estimate", "status": "Estimate"}, {"cat": "Flight", "item": "Both: Bangkok–Krabi flights, economy", "detail": "Thai AirAsia nonstop, Dec 23 out, Dec 26 back, ~€188 p.p. (Dec 22–26 fare)", "who": "Both", "amt": 376, "src": "Google Flights", "status": "Estimate"}, {"cat": "Stay", "item": "Railay Bay Resort & Spa, 3 nights", "detail": "5-star beachfront, 8.4/10, ~€512/night, Dec 23–26 (Aonang Villa €1,430, Rawi Warin Koh Lanta €1,599)", "who": "Both", "amt": 1536, "src": "Booking.com", "status": "Checked"}, {"cat": "Stay", "item": "Christmas Eve gala dinner", "detail": "Often compulsory at Thai resorts", "who": "Both", "amt": 250, "src": "Estimate", "status": "Estimate"}, {"cat": "Optional", "item": "New Year's Eve night at a special hotel (not in total)", "detail": "The Standard, Mahanakhon, skyline view, €714 (W Bangkok €570), Dec 31 – Jan 1", "who": "Both", "amt": 714, "src": "Booking.com", "status": "Checked"}, {"cat": "Stay", "item": "Other Bangkok nights", "detail": "Home in Bangkok", "who": "Both", "amt": 0, "src": "—", "status": "Checked"}, {"cat": "Daily", "item": "Food, transport, activities", "detail": "Krabi €80/day, Bangkok €40/day for two, Ludwig alone €15/day", "who": "Both", "amt": 735, "src": "Estimate", "status": "Estimate"}], "travel": 3887, "daily": 735, "total": 4622, "checked_share": 0}, {"id": "S", "name": "Seoul", "tag": "Christmas and New Year in Korea", "color": "seoul", "meet": "Meet in Seoul · 22 Dec", "together": 12, "stays": [["Seoul", 12, "cold", "−5 to 3 °C"]], "mflight": "5 h nonstop", "lanes": {"Ludwig": [[0, 3, "Regensburg", ""], [3, 4, "Flight", "Munich → Seoul", "21 Dec"], [4, 17, "Seoul", "Seoul + another city?"], [17, 18, "Flight", "Seoul → Munich", "4 Jan"]], "Minjinni": [[0, 4, "Bangkok", ""], [4, 5, "Flight", "Bangkok → Seoul", "22 Dec"], [5, 16, "Seoul", "Seoul + another city?"], [16, 17, "Flight", "Seoul → Bangkok", "3 Jan"]]}, "notes": ["Cozy Airbnb studio in Gangnam"], "question": "Add 2–3 days in another Korean city, e.g. the East Coast?", "optional": [641, 641], "items": [{"cat": "Flight", "item": "Ludwig: MUC–ICN–MUC, economy", "detail": "LOT, 1 stop Warsaw (3 h 55), Dec 21 → Jan 4 (Turkish €1,371)", "who": "Ludwig", "amt": 1182, "src": "Google Flights", "status": "Checked"}, {"cat": "Transport", "item": "Ludwig: trains DUS–Regensburg–MUC, MUC–DUS", "detail": "Deutsche Bahn", "who": "Ludwig", "amt": 150, "src": "Estimate", "status": "Estimate"}, {"cat": "Flight", "item": "Minjinni: BKK–ICN–BKK, economy", "detail": "Asiana nonstop, Dec 22 → Jan 3 (Dec 22 → Jan 2 fare)", "who": "Minjinni", "amt": 656, "src": "Google Flights", "status": "Estimate"}, {"cat": "Stay", "item": "Airbnb Gangnam studio, 13 nights", "detail": "'5sec to Gangnam st.', guest favourite 4.91, ~€141/night, Dec 22 – Jan 4 (Sadang studio 5.0: €1,815)", "who": "Both", "amt": 1833, "src": "Airbnb", "status": "Checked"}, {"cat": "Daily", "item": "Food, transport, activities", "detail": "Seoul €90/day for two, Ludwig alone €15/day", "who": "Both", "amt": 1110, "src": "Estimate", "status": "Estimate"}, {"cat": "Optional", "item": "Another Korean city, 2 nights (not in total)", "detail": "e.g. SEAMARQ Gangneung €571 + KTX €70", "who": "Both", "amt": 641, "src": "Booking.com", "status": "Checked"}], "travel": 3821, "daily": 1110, "total": 4931, "checked_share": 0}, {"id": "SB", "name": "Seoul + Bangkok", "tag": "Cozy Christmas in Seoul, New Year in warm Bangkok", "color": "bkk", "meet": "Meet in Seoul · 22 Dec", "together": 15, "stays": [["Seoul", 8, "cold", "−5 to 3 °C"], ["Bangkok", 7, "warm", "25 to 32 °C"]], "mflight": "5–6 h nonstop", "lanes": {"Ludwig": [[0, 3, "Regensburg", ""], [3, 4, "Flight", "Munich → Seoul", "21 Dec"], [4, 12, "Seoul", ""], [12, 13, "Flight", "Seoul → Bangkok, together", "30 Dec"], [13, 19, "Bangkok", "Bangkok + beach?"], [19, 20, "Flight", "Bangkok → Munich", "6 Jan"]], "Minjinni": [[0, 4, "Bangkok", ""], [4, 5, "Flight", "Bangkok → Seoul", "22 Dec"], [5, 12, "Seoul", ""], [12, 13, "Flight", "Seoul → Bangkok, together", "30 Dec"], [13, 20, "Bangkok", "Bangkok + beach?"]]}, "notes": ["Cozy Airbnb studio in Gangnam", "Rest of Bangkok at home"], "question": ["One night at a special hotel for New Year's Eve, e.g. The Standard, Mahanakhon (skyline view)?", "A short trip to a beach or island near Bangkok (e.g. Hua Hin or Koh Samet)?"], "optional": [570, 714], "items": [{"cat": "Flight", "item": "Ludwig: MUC–ICN one way, economy", "detail": "Turkish, 1 stop Istanbul (2 h 25), Dec 21 (Etihad €837)", "who": "Ludwig", "amt": 847, "src": "Google Flights", "status": "Checked"}, {"cat": "Flight", "item": "Ludwig: ICN–BKK one way, economy", "detail": "Asiana nonstop 18:05, Dec 30", "who": "Ludwig", "amt": 433, "src": "Google Flights", "status": "Checked"}, {"cat": "Flight", "item": "Ludwig: BKK–MUC one way, economy", "detail": "Oman Air, 1 stop Muscat (2 h 30), Jan 6 (THAI nonstop €1,000). A multi-city ticket may be cheaper", "who": "Ludwig", "amt": 920, "src": "Google Flights", "status": "Checked"}, {"cat": "Transport", "item": "Ludwig: trains DUS–Regensburg–MUC, MUC–DUS", "detail": "Deutsche Bahn", "who": "Ludwig", "amt": 150, "src": "Estimate", "status": "Estimate"}, {"cat": "Flight", "item": "Minjinni: BKK–ICN–BKK, economy", "detail": "THAI nonstop, Dec 22 → Dec 30", "who": "Minjinni", "amt": 645, "src": "Google Flights", "status": "Checked"}, {"cat": "Stay", "item": "Airbnb Gangnam studio, 8 nights", "detail": "~€141/night like the checked studio, Dec 22–30", "who": "Both", "amt": 1128, "src": "Airbnb", "status": "Estimate"}, {"cat": "Optional", "item": "New Year's Eve night at a special hotel (not in total)", "detail": "The Standard, Mahanakhon, skyline view, €714 (W Bangkok €570), Dec 31 – Jan 1", "who": "Both", "amt": 714, "src": "Booking.com", "status": "Checked"}, {"cat": "Stay", "item": "Other Bangkok nights", "detail": "Home in Bangkok", "who": "Both", "amt": 0, "src": "—", "status": "Checked"}, {"cat": "Daily", "item": "Food, transport, activities", "detail": "Seoul €90/day, Bangkok €40/day for two, Ludwig alone €15/day", "who": "Both", "amt": 1015, "src": "Estimate", "status": "Estimate"}], "travel": 4123, "daily": 1015, "total": 5138, "checked_share": 0}], "flights": [["DUS–BKK", "Dec 18 → Jan 3", "Economy", 1724, "Emirates, DXB 1 h 46", "Base dates"], ["DUS–BKK", "Dec 18 → Jan 6", "Economy", 1400, "Emirates, DXB 1 h 46", "Staying to Jan 6 saves €324"], ["DUS–BKK", "Dec 17 → Jan 6", "Economy", 1955, "Emirates, DXB 2 h 35", "Air Arabia €1,252 (budget, SHJ 1 h 55)"], ["DUS–BKK", "Dec 22 → Jan 6", "Economy", 1684, "Qatar, DOH 3 h 15", "Air Arabia €1,230 (budget)"], ["MUC–BKK", "Dec 22 → Jan 6", "Economy", 1598, "Oman Air, MCT 2 h 45", "THAI nonstop €2,028; Gulf Air €1,575"], ["FRA–BKK", "Dec 18 → Jan 6", "Economy", 1639, "Etihad, AUH 2 h 15", "THAI nonstop €2,024. Not cheaper than DUS"], ["DUS–BKK", "Dec 25 → Jan 3", "Economy", 2072, "Qatar, DOH 3 h 10", ""], ["DUS–BKK", "Dec 25 → Jan 6", "Economy", 1934, "Emirates, DXB 1 h 46", ""], ["DUS–BKK", "Dec 26 → Jan 6", "Economy", 1877, "Etihad, AUH 2 h 05", "Air Arabia €1,580 (budget)"], ["DUS–ICN", "Dec 18 → Jan 3", "Economy", 1798, "Turkish, IST 1 h", ""], ["DUS–ICN", "Dec 19 → Jan 4", "Economy", 1608, "Turkish, IST 2 h 40", ""], ["DUS–ICN", "Dec 26 → Jan 4", "Economy", 1457, "Turkish, IST 2 h 40", "KLM €1,680"], ["MUC–ICN", "Dec 21 one way", "Economy", 847, "Turkish, IST 2 h 25", "Etihad €837"], ["ICN–BKK", "Dec 30 one way", "Economy", 433, "Asiana nonstop", "Thai Vietjet €334"], ["BKK–MUC", "Jan 6 one way", "Economy", 920, "Oman Air, MCT 2 h 30", "THAI nonstop €1,000"], ["BKK–ICN", "Dec 22 → Dec 30", "Economy", 645, "THAI nonstop", "Thai Vietjet €434"], ["MUC–ICN", "Dec 21 → Jan 4", "Economy", 1182, "LOT, WAW 3 h 55", "Turkish €1,371"], ["MUC–BKK", "Dec 21 → Jan 6", "Economy", 1575, "Gulf Air, BAH 3 h 55", "THAI nonstop €2,028; Cathay €1,697"], ["MUC–ICN", "Dec 26 → Jan 4", "Economy", 1341, "Air France/Korean, CDG 1 h 15", "Lufthansa nonstop €1,825"], ["MUC–BKK", "Dec 25 → Jan 6", "Economy", 1794, "Gulf Air, BAH 3 h 55", "THAI nonstop €2,343; Air Arabia €1,716"], ["BKK–DUS", "Dec 18 → Jan 3", "Business", 3822, "Emirates, DXB 1 h 40", "Lands BKK Jan 4 ~11:00, too late for work"], ["BKK–MUC", "Dec 22 → Jan 2", "Business", 2682, "Finnair, HEL 45 min", "THAI nonstop €3,497; same Finnair fare from Dec 20"], ["BKK–DUS", "Dec 18 → Jan 2", "Business", 4450, "Austrian, VIE 2 h 05", "Emirates jumps to €8,639 on these dates"], ["BKK–ICN", "Dec 18 → Jan 3", "Economy", 642, "Asiana nonstop", "THAI €646"], ["BKK–ICN", "Dec 18 → Jan 3", "Business", 2038, "THAI nonstop", "Cathay via HKG €1,443"], ["BKK–ICN", "Dec 22 → Jan 2", "Economy", 656, "Asiana nonstop", "Cathay via HKG €453"], ["BKK–ICN", "Dec 26 → Jan 3", "Economy", 644, "Asiana nonstop", ""], ["BKK–KBV", "Dec 22 → Dec 26", "Economy", 188, "Thai AirAsia nonstop", "Thai Vietjet €151"], ["BKK–USM", "Dec 22 → Dec 26", "Economy", 277, "Bangkok Airways nonstop", "€196 on 6:00 flight"], ["MUC–PQC", "Dec 21 one way", "Economy", 878, "Vietnam Airlines, HAN 2 h 30", "Cathay via HKG €1,042"], ["BKK–MUC", "Jan 5 one way", "Economy", 722, "Oman Air, MCT 2 h 30", "THAI nonstop €893; Jan 6 is €920"], ["BKK–PQC", "Dec 22 → Dec 29", "Economy", 144, "Sun PhuQuoc Airways nonstop", "Thai Vietjet €221"], ["DUS–PRG", "Dec 28 → Jan 1", "Economy", 256, "Eurowings nonstop", ""]], "hotels": [["Krabi", "Sofitel Krabi Phokeethra", "Dec 22–26", 4, 3159, "8.8, beachfront. Pick for option A"], ["Krabi", "Sofitel Krabi Phokeethra", "Dec 19–23", 4, 2823, "Cheaper before Christmas"], ["Krabi", "OUTRIGGER Phi Phi Island Resort", "Dec 22–26", 4, 2627, "9.3, alternative on Phi Phi"], ["Krabi", "Grand Mercure Krabi Ao Nang", "Dec 19–23", 4, 1524, ""], ["Krabi", "Grand Mercure Krabi Ao Nang", "Dec 22–26", 4, 2189, ""], ["Krabi", "Grand Mercure Krabi Ao Nang", "Dec 27–31", 4, 2553, "Pick for option A2"], ["Krabi", "Banyan Tree Krabi", "Dec 22–26", 4, 7017, "Top end, too pricey"], ["Krabi", "Rayavadee (Railay)", "Dec 19–23", 4, 6811, "Top end"], ["Koh Samui", "Hyatt Regency Koh Samui", "Dec 22–26", 4, 1743, "9.1"], ["Koh Samui", "Kimpton Kitalay Samui", "Dec 22–26", 4, 2503, "9.1"], ["Koh Samui", "W Koh Samui", "Dec 22–26", 4, 2735, "9.2"], ["Koh Samui", "Banyan Tree Samui", "Dec 22–26", 4, 4077, "9.4, on the earlier shortlist"], ["Bangkok", "Chatrium Bangkok Riverside", "Dec 30 – Jan 2", 3, 1536, "9.3, river view for New Year"], ["Bangkok", "The Sukhothai Bangkok", "Dec 30 – Jan 2", 3, 1696, "9.4"], ["Seoul", "Airbnb 1.5-room, Seocho/Gangnam", "Dec 23 – Jan 2", 10, 2066, "Guest favourite 4.97"], ["Seoul", "Airbnb 1-room, 5 sec to Gangnam Stn", "Dec 23 – Jan 2", 10, 1478, "Guest favourite 4.91"], ["Seoul", "Airbnb studio, 5 sec to Gangnam Stn", "Dec 22 – Jan 4", 13, 1833, "Guest favourite 4.91. Pick for Seoul plan"], ["Seoul", "Airbnb studio, Gangnam/Sadang", "Dec 22 – Jan 4", 13, 1815, "Guest favourite 5.0"], ["Seoul", "Airbnb studio, Gangnam (Fits8)", "Dec 22 – Jan 4", 13, 1968, "Guest favourite 4.98"], ["Seoul", "AC Hotel by Marriott Seoul Gangnam", "Dec 23 – Jan 2", 10, 2739, "8.8, hotel alternative"], ["Seoul", "Hilton Garden Inn Seoul Gangnam", "Dec 23 – Jan 2", 10, 2617, "8.9"], ["Seoul", "AC Hotel by Marriott Seoul Gangnam", "Dec 26 – Jan 3", 8, 2069, ""], ["Gangneung", "SEAMARQ Hotel", "Dec 28–30", 2, 571, "9.1, 5-star on the sea"], ["Prague", "Almanac X Alcron", "Dec 29 – Jan 1", 3, 1473, "9.1"], ["Salzburg", "Villa Wickenburg", "Dec 29 – Jan 1", 3, 1267, "9.4"], ["Salzburg", "Hotel Sacher Salzburg", "Dec 29 – Jan 1", 3, 4650, "Top end"], ["Phu Quoc", "Sheraton Phu Quoc Long Beach", "Dec 22–29", 7, 3370, "9.1, pick for Phu Quoc plan"], ["Phu Quoc", "Crowne Plaza Phu Quoc Starbay", "Dec 22–29", 7, 3235, "9.2"], ["Phu Quoc", "La Festa Phu Quoc (Hilton Curio)", "Dec 22–29", 7, 3085, "9.0"], ["Phu Quoc", "InterContinental Phu Quoc", "Dec 22–29", 7, 5014, "9.0"], ["Langkawi", "Hilton Burau Bay Langkawi", "Dec 22–29", 7, 3918, "9.2, checked as alternative"], ["Krabi", "Sofitel Krabi Phokeethra", "Dec 23–26", 3, 2399, "Above €600/night"], ["Krabi", "Railay Bay Resort & Spa", "Dec 23–26", 3, 1536, "8.4, beachfront Railay. Pick for Krabi plan"], ["Krabi", "Aonang Villa Resort", "Dec 23–26", 3, 1430, "8.7, Ao Nang"], ["Krabi", "Rawi Warin Resort (Koh Lanta)", "Dec 23–26", 3, 1599, "9.0, Koh Lanta"], ["Krabi", "Centara Grand Ao Nang", "Dec 23–26", 3, 1901, ""], ["Phu Quoc", "Sheraton Phu Quoc Long Beach", "Dec 22–26", 4, 1745, "Pick for Phu Quoc plan"], ["Bangkok", "The Standard, Mahanakhon", "Dec 31 – Jan 1", 1, 714, "New Year's Eve idea (optional)"], ["Bangkok", "W Bangkok", "Dec 31 – Jan 1", 1, 570, ""], ["Salzburg", "Hotel Frauenschuh (4-star)", "Dec 29 – Jan 1", 3, 948, "9.1"], ["Prague", "Botanique Hotel (4-star)", "Dec 29 – Jan 1", 3, 954, "9.2"], ["Prague", "MOSAIC HOUSE Design Hotel (4-star)", "Dec 29 – Jan 1", 3, 1187, "9.4"], ["Prague", "Augustine Hotel", "Dec 29 – Jan 1", 3, 1900, "9.4"]], "checked": "28 Nov 2026"};
+const eur = n => "€" + Math.round(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PLACE = {"Regensburg":"--c-regensburg","Düsseldorf":"--c-dus","Bangkok":"--c-bkk","Krabi":"--c-krabi","Seoul":"--c-seoul","Phu Quoc":"--c-pq"};
+const PLAN_C = {seoul:"--c-seoul",bkk:"--c-bkk",ger:"--c-dus",krabi:"--c-krabi",pq:"--c-pq"};
+const day = i => new Date(Date.UTC(2026,11,18+i)).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
+const opts = DATA.options;
+const SUN = '<svg class="ico-sun" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor" fill-opacity=".25"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const SNOW = '<svg class="ico-snow" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v19M3.8 7.25l16.4 9.5M3.8 16.75l16.4-9.5M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2M3.6 10.2l3.1.6-1 3M20.4 13.8l-3.1-.6 1-3M5.7 16.2l1-3-3.1.6M18.3 7.8l-1 3 3.1-.6"/></svg>';
+const HEART = '<svg class="ico-heart" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>';
+const PLANE = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 13.5 3 11l1.5-1.5 7.5 1L16.5 6c1-1 2.6-1.2 3-.8s.2 2-.8 3L14 13l1 7.5-1.5 1.5-2.5-7.5-3 3V20l-1.5 1-1-3.5L2 16.5l1-1.5h2.5z"/></svg>';
+const facts = o => `<div class="facts">
+  <div class="fact">${HEART}<div><b>${o.together}</b><span> days<br>together</span></div></div>
+  ${o.stays.map(s=>`<div class="fact">${s.at?"":""}${s[2]==="warm"?SUN:SNOW}<div><b>${s[1]}</b><span> nights ${esc(s[0])}<br>${esc(s[3])}</span></div></div>`).join("")}
+  <div class="fact">${PLANE}<div><span>Minjinni's flight<br><span style="color:var(--fg)">${esc(o.mflight)}</span></span></div></div>
+</div>`;
+const axis = () => `<div class="axis"><span></span>${Array.from({length:20},(_,i)=>{const show=[0,6,13,19].includes(i);return `<span class="${i===6||i===13?"hi":""}">${show?(i===6?"24 Dec":i===13?"31 Dec":day(i)):""}</span>`}).join("")}</div>`;
+const lane = (who, segs) => `<div class="lane"><span class="who">${esc(who)}</span>${segs.map(([a,b,place,label])=>{
+  const fl = place==="Flight", op = place==="Open", w=b-a;
+  const txt = fl ? "✈" : op ? (label||"?") : (w>=2 ? (label||place) : "");
+  return `<div class="seg ${fl?"flight":""} ${op?"open":""}" title="${esc(fl?label:op?"Open":place)}" style="grid-column:${a+2}/${b+2};${fl||op?"":`background:var(${PLACE[place]})`}">${esc(txt)}</div>`}).join("")}</div>`;
+const ORDER=["G","S","SB","K","PQ"];
+const tiles=[...opts].sort((a,b)=>ORDER.indexOf(a.id)-ORDER.indexOf(b.id));
+document.getElementById("plans").innerHTML = tiles.map(o => {
+  const names = Object.keys(o.lanes), seen = new Set(), fl = [];
+  names.forEach(n => o.lanes[n].forEach(([a,b,place,label,dt]) => { if(place!=="Flight") return;
+    const tog = /together/.test(label), key = tog ? label : n+a; if(seen.has(key)) return; seen.add(key);
+    fl.push([a,`${esc(dt||day(a))} · ${tog?"Together":esc(n)}: ${esc(label.replace(", together",""))}`]); }));
+  (o.extra_flights||[]).forEach(([a,dt,txt])=>fl.push([a,`${esc(dt)} · ${esc(txt)}`]));
+  fl.sort((x,y)=>x[0]-y[0]);
+  return `<article class="plan">
+    <div class="plan-head"><div><h3>${esc(o.name)}</h3><p class="tag">${esc(o.tag)}</p><p class="meet">${esc(o.meet)}</p></div></div>
+    ${facts(o)}
+    <div class="tl-wrap"><div class="tl">${axis()}${names.map(n=>lane(n,o.lanes[n])).join("")}</div></div>
+    <div class="below">
+      <div><div class="k">Flights</div><ul>${fl.map(f=>`<li>${f[1]}</li>`).join("")}</ul></div>
+      <div><div class="k">Notes</div><ul>${(o.notes||[]).map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div>
+      ${o.question?(()=>{const qs=[].concat(o.question);return `<div class="q"><div class="k">${qs.length>1?"Open questions":"Open question"}</div>${qs.map(q=>`<p>${esc(q)}</p>`).join("")}</div>`})():""}
+    </div>
+  </article>`}).join("");
+const max = Math.max(...opts.map(o=>o.total+(o.optional?o.optional[1]:0)));
+document.getElementById("bars").innerHTML = opts.map(o=>{const op=o.optional;return `<div class="bar-row" style="--pc:var(${PLAN_C[o.color]})">
+  <div class="bar-label">${esc(o.name)}</div>
+  <div class="bar" role="img" aria-label="${esc(o.name)} ${eur(o.total)}"><span class="b" style="width:${o.total/max*100}%"></span>${op?`<span class="o" style="width:${op[1]/max*100}%"></span>`:""}</div>
+  <div class="bar-val"><b>${eur(o.total)}</b>${op?`<small>+ ${op[0]===op[1]?eur(op[0]):eur(op[0])+"–"+eur(op[1])} optional</small>`:""}</div></div>`}).join("");
+document.getElementById("detail").innerHTML = tiles.map(o => `
+  <details><summary>${esc(o.name)} · ${eur(o.total)}</summary><div class="tw"><table>
+  <thead><tr><th>Item</th><th>Detail</th><th>Who</th><th class="r">Amount</th><th>Source</th></tr></thead><tbody>
+  ${o.items.map(x=>`<tr class="${x.status==="Estimate"?"est":""} ${x.cat==="Optional"?"opt":""}"><td>${esc(x.item)}${x.status==="Estimate"?' <span class="tag-est">EST.</span>':""}</td><td>${esc(x.detail)}</td><td>${esc(x.who)}</td><td class="r">${eur(x.amt)}</td><td>${esc(x.src)}</td></tr>`).join("")}
+  <tr class="sum"><td>Total (without optional)</td><td></td><td></td><td class="r">${eur(o.total)}</td><td></td></tr></tbody></table></div></details>`).join("");
+document.getElementById("flights").innerHTML = `<thead><tr><th>Route</th><th>Dates</th><th>Cabin</th><th class="r">Fare p.p.</th><th>Airline / stop</th><th>Note</th></tr></thead><tbody>` +
+  DATA.flights.map(f=>`<tr><td>${esc(f[0])}</td><td>${esc(f[1])}</td><td>${esc(f[2])}</td><td class="r">${eur(f[3])}</td><td>${esc(f[4])}</td><td>${esc(f[5])}</td></tr>`).join("") + `</tbody>`;
+document.getElementById("hotels").innerHTML = `<thead><tr><th>Place</th><th>Property</th><th>Dates</th><th class="r">Nights</th><th class="r">Total</th><th class="r">Per night</th><th>Note</th></tr></thead><tbody>` +
+  DATA.hotels.map(h=>`<tr><td>${esc(h[0])}</td><td>${esc(h[1])}</td><td>${esc(h[2])}</td><td class="r">${h[3]}</td><td class="r">${eur(h[4])}</td><td class="r">${eur(h[4]/h[3])}</td><td>${esc(h[5])}</td></tr>`).join("") + `</tbody>`;
+</script>
+
+</body>
+</html>
