@@ -1,315 +1,193 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#f6f2ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%8C%B4%3C/text%3E%3C/svg%3E">
-<title>Our Beach Days</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Krabi Vacation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f6f2ea; --surface:#fffdf9; --fg:#24302f; --muted:#6f7774; --line:#e6dfd2;
-  --accent:#2f6f73; --accent-soft:#e3efee; --sun:#d99a2b; --coral:#d9826b;
-  --c-lanta:#3f9a8c; --c-pp:#5a8fb8; --c-krabi:#d08a5a; --c-khaolak:#5f86b0; --c-bkk:#c9a36a; --c-flight:#d8d4cb;
-  --sea1:#cfe7e6; --sea2:#a9d3d3; --shore:#e4f2ee; --land:#efe6d2; --land2:#dfe8cf;
-  --display:"Cormorant Garamond", Garamond, Georgia, serif;
-  --body:"Work Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r:18px; --shadow:0 1px 2px rgba(40,50,45,.05),0 8px 24px rgba(40,50,45,.07);
-}
+:root{--ink:#1f2d3a;--muted:#6b7785;--blue:#3d7fb5;--blue-d:#245a87;--blue-l:#e8f2fb;--blue-m:#cfe3f4;--line:#d9e2ea;--bg:#f7f9fb;
+--serif:"Cormorant Garamond",Garamond,Georgia,serif;--sans:"Work Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;font-variant-numeric:lining-nums}
-h1,h2,h3,h4{font-family:var(--display);font-weight:500;margin:0;line-height:1.15;text-wrap:balance}
-p{margin:0}
-a{color:inherit}
-button{font:inherit;color:inherit}
-.muted{color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+.wrap{max-width:720px;margin:0 auto;padding:36px 18px 60px}
+header{text-align:center;margin-bottom:30px}
+h1{font-family:var(--serif);font-weight:600;font-size:2.6rem;margin:0;letter-spacing:.01em}
+.duo{display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--muted);margin-top:4px}
+.duo svg{width:30px;height:30px}
+h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:0}
+section{margin-top:30px}
 
-/* hero */
-.hero{position:relative;min-height:min(62vh,520px);display:grid;place-items:end center;text-align:center;color:#fff;overflow:hidden;background:#5fa9a8}
-.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,30,35,0) 35%,rgba(10,30,35,.55) 100%)}
-.hero-in{position:relative;z-index:1;padding:0 20px 44px;display:grid;gap:10px;justify-items:center}
-.hero h1{font-size:clamp(2.6rem,7vw,4.2rem);text-shadow:0 2px 18px rgba(0,0,0,.25)}
-.duo{display:flex;align-items:center;gap:8px;font-family:var(--display);font-style:italic;font-size:1.35rem}
-.duo .amp{opacity:.8}
-.hero .sub{font-size:.95rem;opacity:.95;letter-spacing:.02em}
+/* timeline: colour shifts from washed-out slate blue (top) to clear ocean blue (bottom) */
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:31px;top:22px;bottom:34px;width:3px;border-radius:2px;background:linear-gradient(180deg,#8fa3b6,#2f8ccd)}
+.day{display:grid;grid-template-columns:64px 1fr;gap:12px;position:relative}
+.date{position:relative;z-index:1;align-self:start;margin-top:8px;width:64px;height:30px;border-radius:15px;background:var(--c);color:#fff;font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px var(--cs)}
+.card{margin-bottom:12px;border-radius:14px;background:linear-gradient(135deg,#fff 30%,var(--cl));border:1px solid var(--cb);border-left:4px solid var(--c);box-shadow:0 1px 3px rgba(31,45,58,.06);overflow:hidden}
+.card summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px;transition:background .2s}
+.card summary::-webkit-details-marker{display:none}
+.card summary:hover{background:var(--cl)}
+.card[open] summary{background:linear-gradient(90deg,var(--cl),rgba(255,255,255,.4));border-bottom:1px solid var(--cb)}
+.card summary:active{background:var(--cb)}
+.sum{flex:1;font-weight:500}
+.sum small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.chev{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cl);color:var(--c);display:grid;place-items:center;font-size:.8rem;transition:transform .2s,background .2s}
+.card[open] .chev{transform:rotate(180deg);background:var(--c);color:#fff}
+.steps{list-style:none;margin:0;padding:10px 14px 12px}
+.steps li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:4px 0;font-size:.9rem}
+.steps b{color:var(--c);font-weight:600;font-size:.84rem}
+.steps a{color:var(--c);text-decoration:none;font-size:.82rem}
+.steps a:hover{text-decoration:underline}
 
-.wrap{max-width:980px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 80px max(16px,env(safe-area-inset-right,0px));display:grid;gap:56px}
-.wrap>*{min-width:0}
+/* notes */
+.notes{border-radius:16px;border:1.5px solid #b9c2cb;background:linear-gradient(160deg,#fbfbfc 0%,#eceff2 100%);padding:16px 18px;box-shadow:0 2px 8px rgba(31,45,58,.06)}
+.box-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.notes ul{list-style:none;margin:0;padding:0}
+.notes li{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed #d3d9df;font-size:.92rem}
+.notes li:last-child{border-bottom:0}
+.notes li .txt{flex:1}
+.notes li .txt::before{content:"•";color:var(--blue);margin-right:8px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:4px 10px;font:inherit;font-size:.76rem;cursor:pointer}
+.btn:hover{background:var(--blue-l);border-color:var(--blue-m)}
+.btn.add{background:var(--blue-d);border-color:var(--blue-d);color:#fff}
+.btn.add:hover{background:var(--blue)}
+.btn.del{color:#a3463a}
+.ed{flex:1;font:inherit;font-size:.9rem;padding:5px 8px;border:1px solid var(--blue-m);border-radius:8px;min-width:0}
 
-/* steps */
-.step{display:grid;gap:18px}
-.step-h{display:grid;justify-items:center;text-align:center;gap:4px}
-.step-n{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-.step-h h2{font-size:2.1rem}
-.step-h p{color:var(--muted);font-size:.92rem}
-
-/* step 1: map + base cards */
-.where{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:20px;align-items:stretch}
-.map{border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);background:var(--sea1)}
-.map svg{display:block;width:100%;height:100%}
-.bases{display:grid;gap:12px}
-.bcard{all:unset;cursor:pointer;display:grid;grid-template-columns:132px minmax(0,1fr);background:var(--surface);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);outline:2px solid transparent;transition:outline-color .2s,transform .2s}
-.bcard:hover{transform:translateY(-2px)}
-.bcard:focus-visible{outline-color:var(--accent)}
-.bcard.on{outline:2.5px solid var(--bc)}
-.bcard .ph{position:relative;background:var(--sea2)}
-.bcard .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bcard .tx{padding:14px 16px;display:grid;gap:4px;align-content:center}
-.bcard h3{font-size:1.5rem;font-weight:600;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.badge{font-family:var(--body);font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--bc);color:#fff}
-.bcard .vibe{font-size:.86rem;color:var(--muted)}
-.bcard .from{font-size:.84rem;margin-top:2px}
-.bcard .from b{font-family:var(--display);font-size:1.15rem;font-weight:600}
-.tick{margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;flex:none}
-.bcard.on .tick{background:var(--bc);border-color:var(--bc)}
-.bcard.on .tick::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
-
-/* map svg text */
-.m-lbl{font:500 12px var(--body);fill:#5b6a66}
-.m-sea{font:italic 500 17px var(--display);fill:#5d8f90;letter-spacing:.08em}
-.m-pin{cursor:pointer}
-.m-pin .pill{fill:#fff}
-.m-pin text{font:600 12px var(--body)}
-.m-pin.dim{opacity:.55}
-.m-route{fill:none;stroke-width:2;stroke-dasharray:2 6;stroke-linecap:round}
-.m-spot text{font:italic 500 13.5px var(--display);fill:#2c4a4a}
-
-/* step 2: hotels */
-.hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,300px));justify-content:center;gap:14px}
-.hcard{all:unset;cursor:pointer;background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);padding:18px;display:grid;gap:10px;align-content:start;outline:2px solid transparent;position:relative}
-.hcard:focus-visible{outline-color:var(--accent)}
-.hcard.on{outline:2.5px solid var(--bc)}
-.hcard h3{font-size:1.35rem;font-weight:600;padding-right:28px}
-.hcard .tick{position:absolute;top:16px;right:16px}
-.hcard.on .tick{background:var(--bc);border-color:var(--bc)}
-.hcard.on .tick::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
-.hcard .area{font-size:.84rem;color:var(--muted)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:.76rem;padding:3px 9px;border-radius:999px;background:var(--bg);white-space:nowrap}
-.chip.score{background:var(--accent-soft);color:var(--accent);font-weight:600}
-.chip.star{color:var(--sun);letter-spacing:1px}
-.chip.mj{background:#fbeee0;color:#9a5b23;font-weight:500}
-.hcard .price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:10px;font-size:.82rem;color:var(--muted)}
-.hcard .price b{font-family:var(--display);font-size:1.4rem;font-weight:600;color:var(--fg)}
-.hcard.off{opacity:.62}
-.hcard .note{font-size:.82rem;color:#9a5b23}
-.mj-h{grid-column:1/-1;font-family:var(--display);font-style:italic;font-size:1.15rem;color:#9a5b23;text-align:center;margin-top:6px}
-
-/* step 3: plan */
-.plan{background:var(--surface);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden;display:grid}
-.plan-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
-.plan-top h3{font-size:1.8rem;font-weight:600}
-.plan-top .hn{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--muted)}
-.total{text-align:right}
-.total b{display:block;font-family:var(--display);font-size:2.3rem;font-weight:600;line-height:1;color:var(--accent)}
-.total small{font-size:.76rem;color:var(--muted)}
-.book{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;font-size:.88rem}
-.book:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.plan-body{padding:22px 24px;display:grid;gap:22px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.fact{background:var(--bg);border-radius:14px;padding:12px;text-align:center;display:grid;gap:2px;justify-items:center}
-.fact b{font-family:var(--display);font-size:1.7rem;font-weight:600;line-height:1}
-.fact span{font-size:.78rem;color:var(--muted);line-height:1.3}
-.boatday{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.boatday figure{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:var(--sea2)}
-.boatday img{width:100%;height:100%;object-fit:cover;display:block}
-.boatday figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;color:#fff;font-size:.8rem;background:linear-gradient(180deg,transparent,rgba(0,0,0,.55))}
-.sec-t{font-family:var(--display);font-style:italic;font-size:1.15rem;color:var(--muted);margin-bottom:8px}
-
-/* timeline */
-.tl{display:grid;gap:6px}
-.lane,.axis{display:grid;grid-template-columns:70px repeat(var(--n),minmax(0,1fr));column-gap:2px;align-items:center}
-.who{font-size:.78rem;color:var(--muted)}
-.seg{height:30px;border-radius:7px;color:#fff;font-size:.72rem;font-weight:500;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;padding:0 4px;min-width:0}
-.seg.flight{background:var(--c-flight);color:var(--muted)}
-.seg.cl{border-top-left-radius:0;border-bottom-left-radius:0}.seg.cr{border-top-right-radius:0;border-bottom-right-radius:0}
-.axis{font-size:.66rem;color:var(--muted)}
-.axis span{text-align:center;white-space:nowrap}
-.axis .hi{color:var(--fg);font-weight:600}
-.tl-mob{display:none}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:.74rem;color:var(--muted);margin-top:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.88rem}
-.steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
-.steps li span{color:var(--muted)}
-.status{padding:24px;text-align:center;display:grid;gap:12px;justify-items:center}
-.status p{max-width:460px;color:var(--muted)}
-
-/* more */
-.more{display:grid;gap:10px}
-.more>h2{text-align:center;font-size:1.6rem;margin-bottom:6px}
-details{background:var(--surface);border-radius:14px;box-shadow:0 1px 2px rgba(40,50,45,.05)}
-summary{cursor:pointer;padding:14px 18px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";color:var(--muted);font-size:1.2rem;line-height:1}
-details[open] summary::after{content:"–"}
-summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:14px}
-.dbody{padding:0 18px 18px}
-.tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:560px}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.est td{background:#fbf3df} .tag-est{font-size:.64rem;font-weight:700;color:#7a5f1c}
-tr.sum td{font-weight:600;border-bottom:none}
-.bars{display:grid;gap:12px}
-.bar-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 90px;gap:12px;align-items:center;font-size:.86rem}
-.bar-row small{display:block;color:var(--muted);font-size:.74rem}
-.bar{height:10px;border-radius:5px;background:var(--bg);overflow:hidden}
-.bar span{display:block;height:100%;border-radius:5px;background:var(--pc)}
-.bar-row b{text-align:right;font-family:var(--display);font-size:1.1rem}
-.others{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.other{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;gap:4px;font-size:.84rem}
-.other h4{font-size:1.15rem;font-weight:600;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.other h4 small{font-family:var(--body);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:500}
-.other p{color:var(--muted)}
-.tips{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.88rem;color:var(--muted)}
-.foot{text-align:center;font-size:.76rem;color:var(--muted)}
-
-@media (max-width:820px){
-  .where{grid-template-columns:1fr}
-  .map{aspect-ratio:420/380}
-}
-@media (max-width:560px){
-  .wrap{gap:44px}
-  .hero{min-height:440px}
-  .step-h h2{font-size:1.8rem}
-  .bcard{grid-template-columns:104px minmax(0,1fr)}
-  .bcard .tx{padding:12px 14px}
-  .bcard h3{font-size:1.3rem}
-  .plan-top{grid-template-columns:1fr;text-align:center;justify-items:center;padding:20px 16px}
-  .total{text-align:center}
-  .plan-body{padding:18px 14px}
-  .fact b{font-size:1.45rem}
-  .boatday{grid-template-columns:1fr 1fr}
-  .tl-desk{display:none} .tl-mob{display:grid;gap:14px}
-  .lane,.axis{grid-template-columns:56px repeat(var(--n),minmax(0,1fr))}
-  .seg{height:auto;min-height:34px;white-space:normal;line-height:1.15;text-align:center;font-size:.68rem;padding:3px 2px}
-  .bar-row{grid-template-columns:minmax(0,1fr) auto}
-  .bar-row .bar{grid-column:1/-1;grid-row:2}
-  .hotels{grid-template-columns:1fr}
-}
+/* cost table */
+.costbox{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-weight:600;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:6px 6px;border-bottom:1.5px solid var(--line)}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.r{text-align:right;white-space:nowrap}
+.acts{white-space:nowrap;text-align:right;width:1%}
+.acts .btn{padding:2px 8px;font-size:.7rem}
+tr.tot td{border-bottom:0;font-weight:700;font-size:.98rem}
+tr.pp td{border-bottom:0;color:var(--muted);padding-top:0}
+td input{width:100%;font:inherit;font-size:.86rem;padding:4px 6px;border:1px solid var(--blue-m);border-radius:6px}
+.hint{margin:10px 0 0;font-size:.82rem;color:var(--muted);font-style:italic;text-align:right}
+.foot{margin-top:26px;text-align:center;font-size:.72rem;color:#9aa5b0}
+@media (max-width:520px){h1{font-size:2.1rem}.day{grid-template-columns:54px 1fr;gap:8px}.tl::before{left:26px}.date{width:54px;font-size:.74rem}.steps li{grid-template-columns:46px 1fr}.costbox,.notes{padding:14px 12px}table{font-size:.84rem}}
 </style>
 </head>
 <body>
-<header class="hero">
-  <img id="hero" alt="Turquoise water and limestone cliffs at Maya Bay">
-  <div class="hero-in">
-    <h1>Our Beach Days</h1>
-    <div class="duo"><svg class="pal" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6q-1-4 2-4M20 6q2-3 4-2" stroke="#d9a62e" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="20" cy="22" r="15" fill="#f4cf5d"/><circle cx="14" cy="20" r="1.8" fill="#3b2a20"/><circle cx="26" cy="20" r="1.8" fill="#3b2a20"/><path d="M17.6 24.2h4.8L20 27.4z" fill="#e8893a"/><circle cx="10.5" cy="25" r="2.3" fill="#e89a95" opacity=".6"/><circle cx="29.5" cy="25" r="2.3" fill="#e89a95" opacity=".6"/><path d="M5.5 25q-3 1-2 4" stroke="#e3b743" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M34.5 25q3 1 2 4" stroke="#e3b743" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>Minjinni</span><span class="amp">&amp;</span><span>Ludwig</span><svg class="pal" width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="10" r="6" fill="#b98a62"/><circle cx="31" cy="10" r="6" fill="#b98a62"/><circle cx="9" cy="10" r="3" fill="#e8c9a8"/><circle cx="31" cy="10" r="3" fill="#e8c9a8"/><circle cx="20" cy="22" r="15" fill="#c99a70"/><ellipse cx="20" cy="27" rx="7" ry="5.5" fill="#efd8bf"/><circle cx="14" cy="20" r="1.8" fill="#3b2a20"/><circle cx="26" cy="20" r="1.8" fill="#3b2a20"/><ellipse cx="20" cy="25.2" rx="2.2" ry="1.5" fill="#3b2a20"/><path d="M18 28.3q2 1.6 4 0" stroke="#3b2a20" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="10.5" cy="25" r="2.3" fill="#e89a95" opacity=".55"/><circle cx="29.5" cy="25" r="2.3" fill="#e89a95" opacity=".55"/></svg></div>
-    <p class="sub">Krabi coast, maybe Phi Phi · one boat day</p>
+<div class="wrap">
+<header>
+  <h1>Krabi Vacation</h1>
+  <div class="duo">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="#ffd95a"/><circle cx="20" cy="12" r="3" fill="#ffd95a"/><circle cx="15" cy="20" r="2" fill="#2b2b2b"/><circle cx="25" cy="20" r="2" fill="#2b2b2b"/><path d="M17 25 L20 28 L23 25 Z" fill="#f29b38"/><circle cx="11.5" cy="25" r="2.2" fill="#ffb3a7" opacity=".8"/><circle cx="28.5" cy="25" r="2.2" fill="#ffb3a7" opacity=".8"/></svg>
+    <span>Minjinni &amp; Ludwig</span>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="9" cy="11" r="6" fill="#a8794f"/><circle cx="31" cy="11" r="6" fill="#a8794f"/><circle cx="9" cy="11" r="3" fill="#d9b48c"/><circle cx="31" cy="11" r="3" fill="#d9b48c"/><circle cx="20" cy="22" r="14" fill="#a8794f"/><ellipse cx="20" cy="27" rx="7" ry="5.5" fill="#e3c39d"/><circle cx="15" cy="19" r="2" fill="#2b2b2b"/><circle cx="25" cy="19" r="2" fill="#2b2b2b"/><ellipse cx="20" cy="25" rx="2.4" ry="1.8" fill="#2b2b2b"/></svg>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="step" style="margin-top:44px">
-    <div class="step-h"><span class="step-n">Step 1</span><h2>Pick a plan</h2><p>Cheapest dates already picked. Price for both of us, all in.</p></div>
-    <div class="hotels" id="hotels"></div>
-  </section>
+<section>
+  <div class="tl" id="tl"></div>
+</section>
 
-  <section class="step">
-    <div class="step-h"><span class="step-n">Step 2</span><h2>Our days</h2></div>
-    <div class="plan" id="plan"></div>
-  </section>
+<section>
+  <div class="notes">
+    <div class="box-h"><h2>Notes / TBC</h2><button class="btn add" id="addNote">+ Add</button></div>
+    <ul id="notes"></ul>
+  </div>
+</section>
 
-  <section class="more">
-    <h2>More details</h2>
-    <details><summary>Cheapest dates</summary><div class="dbody tw"><table id="combos"></table></div></details>
-    <details><summary>Cost breakdown</summary><div class="dbody tw" id="cost"></div></details>
-    <details><summary>Boat day tips</summary><div class="dbody"><ul class="tips" id="tips"></ul></div></details>
-    <details><summary>Hotels we checked</summary><div class="dbody tw"><table id="hchecked"></table></div></details>
-    <p class="foot">Prices checked 8 Dec 2026 on Booking.com and Google Flights, for 2 people. Photos: <span id="credits"></span></p>
-  </section>
-</main>
+<section>
+  <div class="costbox">
+    <div class="box-h"><h2>Costs</h2><button class="btn add" id="addRow">+ Add</button></div>
+    <table><thead><tr><th>Item</th><th>Booked by</th><th class="r">Price</th><th></th></tr></thead><tbody id="cost"></tbody></table>
+    <p class="hint" id="hint"></p>
+  </div>
+</section>
+<p class="foot">Edits are saved in this browser only.</p>
+</div>
 
 <script>
-const DATA = {"islands": [{"n": 1, "name": "Koh Lanta", "kind": "Base · calmest", "pos": [312, 284], "plus": "Long, calm sandy beaches, sunsets, relaxed. Boat days to Phi Phi and the 4 Islands", "minus": "2–3 h by car from Krabi airport (car ferry). Big island, you need a tuk-tuk"}, {"n": 2, "name": "Krabi coast", "kind": "Base · our pick", "pos": [252, 180], "plus": "30 min from the airport. Many restaurants. Railay and 4 Islands tour right next door", "minus": "Ao Nang beach is busy and only average. Good beach hotels are nearly sold out"}, {"n": 3, "name": "Khao Lak", "kind": "Base · different area", "pos": [150, 70], "plus": "Long quiet beaches, many hotels rated 9+. Day trip to the Similan Islands", "minus": "Fly to Phuket, then 1 h 15 by car. Far from Krabi and Phi Phi"}, {"n": 4, "name": "Phi Phi", "kind": "Boat day", "pos": [254, 256], "plus": "The famous scenery: Maya Bay (open again since 2022), Pileh Lagoon, snorkelling", "minus": "Very crowded, party noise at Tonsai, rooms €600+. Best as a day trip"}, {"n": 5, "name": "Railay", "kind": "Day trip", "pos": [280, 210], "plus": "Most beautiful mainland beach, limestone cliffs, no cars", "minus": "Many day-trippers. Hotels sold out"}, {"n": 6, "name": "Koh Ngai & Koh Mook", "kind": "Boat day", "pos": [350, 320], "plus": "Postcard white sand, clear water, the Emerald Cave. Part of the 4 Islands tour from Lanta", "minus": "Tiny, few shops or ATMs. Only 1 good hotel, far to reach"}, {"n": 7, "name": "Similan Islands", "kind": "Boat day", "pos": [30, 76], "plus": "Clearest water in Thailand, best snorkelling. Open 15 Oct – 15 May", "minus": "Long day: 1.5 h speedboat each way from Khao Lak. No overnight stays. Koh Tachai still closed"}, {"n": 8, "name": "Koh Yao Noi", "kind": "Skip", "pos": [220, 178], "plus": "Quiet island with views over the karst cliffs of Phang Nga Bay", "minus": "Mostly luxury resorts (€700+) or very simple bungalows"}, {"n": 9, "name": "Koh Lipe", "kind": "Skip · too far", "pos": [370, 404], "plus": "Gorgeous clear water and a lively walking street", "minus": "Half a day each way. Too far for 3–4 nights"}], "bases": [{"id": "krabi", "name": "Krabi coast", "note": "Our pick", "badge": "Our pick", "lon": 98.8, "lat": 8.06, "vibe": "30 min from the airport. Railay and the 4 Islands next door.", "good": "Short trip, many restaurants, cheapest", "bad": "Ao Nang beach is busy", "boat": "Krabi 4 Islands, or Phi Phi", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ko_Poda_beach%2C_Ko_Ma_Tang_Ming%2C_Thailand_2018_3.jpg/1280px-Ko_Poda_beach%2C_Ko_Ma_Tang_Ming%2C_Thailand_2018_3.jpg", "boat_imgs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Ko_Kai_%26_Ko_Tub_15.jpg/1280px-Ko_Kai_%26_Ko_Tub_15.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ao_Maya.jpg/1280px-Ao_Maya.jpg"], "routes": [["Phi Phi", 98.77, 7.72], ["4 Islands", 98.83, 7.96]], "boat_caps": ["4 Islands · Tup Island sandbar", "Phi Phi · Maya Bay"]}, {"id": "lanta", "name": "Koh Lanta", "note": "Calmest", "badge": "Calmest", "lon": 99.06, "lat": 7.58, "vibe": "Long, calm beaches and sunsets. Relaxed island feel.", "good": "Quiet, less crowded, both boat days are close", "bad": "2–3 h by car from the airport", "boat": "4 Islands & Emerald Cave, or Phi Phi", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Ko_Lanta_Beach.jpg/1280px-Ko_Lanta_Beach.jpg", "boat_imgs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/2016_Prowincja_Krabi%2C_Ko_Ngai_%2801%29.jpg/1280px-2016_Prowincja_Krabi%2C_Ko_Ngai_%2801%29.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg/1280px-Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg"], "routes": [["Phi Phi", 98.77, 7.72], ["4 Islands", 99.22, 7.42]], "boat_caps": ["4 Islands · Koh Ngai", "Phi Phi · Maya Bay"]}, {"id": "khaolak", "name": "Khao Lak", "note": "Best snorkelling", "badge": "Best snorkelling", "lon": 98.26, "lat": 8.64, "vibe": "Long, quiet beaches. Day trip to the Similan Islands.", "good": "Clearest water in Thailand", "bad": "Fly to Phuket, long boat day", "boat": "Similan Islands", "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Khao_Lak_Beach%2C_Thailand.jpg/1280px-Khao_Lak_Beach%2C_Thailand.jpg", "boat_imgs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Donald_Duck_Bay%2C_Similan_Island_-8.jpg/1280px-Donald_Duck_Bay%2C_Similan_Island_-8.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Similan_island_beach_2_%2815862531200%29.jpg/1280px-Similan_island_beach_2_%2815862531200%29.jpg"], "routes": [["Similan Islands", 97.66, 8.62]], "boat_caps": ["Similan · Donald Duck Bay", "Similan · white sand beach"]}], "hotels": [{"id": "pakasai", "base": "krabi", "name": "Pakasai only", "stars": 4, "score": null, "reviews": null, "area": "4 nights at Pakasai in Ao Nang, 5 min walk to the beach · breakfast · one full boat day to Phi Phi and Maya Bay", "chip": "Krabi only", "per_night": 342, "plan": {"cin": "25 Dec", "cout": "29 Dec", "nights": 4, "lanes": {"Ludwig": [[0, 1, "Flight", "Ludwig lands"], [1, 2, "Bangkok"], [2, 4, "Krabi"], [5, 6, "Krabi"], [6, 7, "Flight", "Krabi → Bangkok"], [7, 13, "Bangkok"], [13, 14, "Flight", "Ludwig flies home"]], "Minjinni": [[0, 2, "Bangkok"], [2, 4, "Krabi"], [5, 6, "Krabi"], [6, 7, "Flight", "Krabi → Bangkok"], [7, 14, "Bangkok"]]}, "flights": [[0, "23 Dec", "Ludwig lands in Bangkok"], [1, "24 Dec", "Free day in Bangkok"], [2, "25 Dec", "07:40 leave home · 08:25 at Don Mueang (DMK) · 09:55 Thai Lion · 11:25 land Krabi · 11:55 private car (43 min) · 12:40 Pakasai, lunch, check in"], [3, "26 Dec", "Free day: beach, pool, Railay if you like"], [4, "27 Dec", "Boat day: pickup 8:00–8:30, boat 9:00, back about 16:30"], [5, "28 Dec", "Free day"], [6, "29 Dec", "Check out 12:00, lunch · 16:20 car · 17:05 airport · 18:35 Thai AirAsia · 20:00 land DMK · about 21:15 home"], [13, "5 Jan", "Ludwig flies home"]], "items": [{"item": "Bangkok Don Mueang (DMK) → Krabi, both", "detail": "Thai Lion Air nonstop, 25 Dec 09:55", "amt": 235, "est": false}, {"item": "Krabi → Bangkok Don Mueang (DMK), both", "detail": "Thai AirAsia nonstop, 29 Dec 18:35", "amt": 316, "est": false}, {"item": "Checked bags", "detail": "Budget fares, 1 bag each way", "amt": 50, "est": true}, {"item": "Pakasai Resort, 4 nights", "detail": "25 – 29 Dec, Deluxe Grand, breakfast, own site", "amt": 1376, "est": false}, {"item": "Private cars", "detail": "Airport ⇄ Pakasai (43 min) both ways, Bangkok taxis home ⇄ DMK", "amt": 80, "est": true}, {"item": "Phi Phi boat day, both", "detail": "Group speedboat (GR Rungtawan, Viator) $51 p.p. + park fee ฿400 p.p. in cash", "amt": 110, "est": false}, {"item": "Food, drinks, small trips", "detail": "€80/day for two", "amt": 320, "est": true}], "notes": ["Deluxe Grand room, breakfast, free cancellation until 12 Dec (hotel's own site)", "Free day in Bangkok on 24 Dec. New Year's Eve in Bangkok"], "place": "Krabi", "trip": ["Flight to Krabi", "1 h 20 nonstop"], "weather": "24 to 32 °C", "boat": "Boat day", "link": "https://www.booking.com/hotel/th/.html?checkin=2026-12-25&checkout=2026-12-29&group_adults=2&no_rooms=1&group_children=0", "total": 2487, "title": "Pakasai only", "sub": "Pakasai Resort", "boat_title": "Phi Phi day on 27 Dec: Maya Bay, Pileh Lagoon, Viking Cave, Bamboo Island", "boat_imgs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg/1280px-Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ao_Maya.jpg/1280px-Ao_Maya.jpg"], "boat_caps": ["Maya Bay · emerald water", "Maya Bay · cliffs"], "boat_links": [["Phi Phi group speedboat, 4.7★ (105 reviews), $51 p.p.", "https://www.viator.com/tours/Krabi/Phi-Phi-One-Day-Tour-by-Speed-Boat-from-Ao-Nang-Krabi/d348-188931P9"]], "boat_note": "Hotel pickup 8:00–8:30, boat leaves Nopparat Thara pier 9:00, back about 16:30. Lunch on Phi Phi included. There is a Monkey Beach stop: you can stay on the boat", "links": [["Book Pakasai (own site)", "https://reservation.pakasai.com/propertyibe2/?onlineId=4&checkin=2026-12-25&checkout=2026-12-29&numofroom=1&numofadult=2&numofchild=0&currency=EUR&lang=en&propertyId=518"]], "boat_day": 4}, "status": null, "by": null, "main": false, "gscore": 4.5, "link": "https://reservation.pakasai.com/propertyibe2/?onlineId=4&checkin=2026-12-25&checkout=2026-12-29&numofroom=1&numofadult=2&numofchild=0&currency=EUR&lang=en&propertyId=518"}, {"id": "outrigger2", "base": "krabi", "name": "OUTRIGGER 2 nights + Pakasai", "stars": 5, "score": 9.3, "reviews": 436, "area": "2 nights at OUTRIGGER on quiet Laem Tong Beach, then 2 nights Pakasai. Starts 24 Dec, so no free day in Bangkok", "chip": "Phi Phi option", "per_night": null, "plan": {"cin": "24 Dec", "cout": "28 Dec", "nights": 4, "lanes": {"Ludwig": [[0, 1, "Flight", "Ludwig lands"], [1, 2, "Phi Phi"], [2, 3, "Boat", "Boat day"], [3, 5, "Krabi"], [5, 6, "Flight", "Krabi → Bangkok"], [6, 13, "Bangkok"], [13, 14, "Flight", "Ludwig flies home"]], "Minjinni": [[0, 1, "Bangkok"], [1, 2, "Phi Phi"], [2, 3, "Boat", "Boat day"], [3, 5, "Krabi"], [5, 6, "Flight", "Krabi → Bangkok"], [6, 14, "Bangkok"]]}, "flights": [[0, "23 Dec", "Ludwig lands in Bangkok"], [1, "24 Dec", "07:25 leave home · 08:10 at DMK · 09:40 Nok Air · 11:05 land Krabi · 11:35 private car to Krabi Town · 12:05–13:10 lunch · 13:20 Klong Jilad pier · 14:00 speedboat · 15:30 OUTRIGGER beach"], [2, "25 Dec", "09:00 hotel boat to Tonsai (30 min) · 10:00–14:00 half-day boat tour · about 14:45 back at the resort, pool"], [3, "26 Dec", "Breakfast, pool, check out 12:00 (ask for later), lunch · 15:00 speedboat · 16:30 Klong Jilad pier · 16:45 car (29 min) · about 17:15 Pakasai"], [4, "27 Dec", "Free day in Ao Nang"], [5, "28 Dec", "Check out 12:00, lunch · 16:25 car · 18:40 Nok Air · 20:05 land DMK · about 21:20 home"], [13, "5 Jan", "Ludwig flies home"]], "items": [{"item": "Bangkok Don Mueang (DMK) → Krabi, both", "detail": "Nok Air nonstop, 24 Dec 09:40", "amt": 224, "est": false}, {"item": "Krabi → Bangkok Don Mueang (DMK), both", "detail": "Nok Air nonstop, 28 Dec 18:40", "amt": 175, "est": false}, {"item": "Checked bags", "detail": "Budget fares, 1 bag each way", "amt": 50, "est": true}, {"item": "OUTRIGGER Phi Phi, 2 nights", "detail": "24 – 26 Dec, garden view, 2 twin beds, breakfast, member rate €513/night + 7% tax", "amt": 1098, "est": false}, {"item": "Pakasai Resort, 2 nights", "detail": "26 – 28 Dec, Deluxe Grand, breakfast, own site", "amt": 696, "est": false}, {"item": "Private cars and boats", "detail": "Bangkok taxis home ⇄ DMK (45 min), private cars in Krabi, speedboat Krabi → Laem Tong (~฿1,150 p.p.) and Laem Tong → Krabi", "amt": 242, "est": true}, {"item": "Phi Phi half-day tour, both", "detail": "Discover Thailand speedboat from Tonsai $43 p.p. + park fee ฿400 p.p. Hotel boat to Tonsai: price on request", "amt": 96, "est": false}, {"item": "Food, drinks, small trips", "detail": "€100/day Phi Phi, €80/day Krabi, for two", "amt": 360, "est": true}], "notes": ["OUTRIGGER: the room in this price has 2 twin beds. Check-in 14:00, check-out 12:00", "No free day in Bangkok on 24 Dec"], "place": "OUTRIGGER 2 nights + Pakasai", "boat": "Maya Bay", "total": 2941, "title": "OUTRIGGER 2 nights + Pakasai", "sub": "OUTRIGGER 2 nights · Pakasai 2 nights", "boat_title": "Phi Phi half-day on 25 Dec: Maya Bay (1 h), Pileh Lagoon, Viking Cave, snorkelling", "boat_imgs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg/1280px-Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ao_Maya.jpg/1280px-Ao_Maya.jpg"], "boat_caps": ["Maya Bay · emerald water", "Maya Bay · cliffs"], "links": [["Book OUTRIGGER (own site)", "https://reservation.outrigger.com/?chain=18497&hotel=95418&arrive=2026-12-24&depart=2026-12-26&adult=2&child=0&rooms=1&currency=EUR&locale=en-US"], ["Book Pakasai (own site)", "https://reservation.pakasai.com/propertyibe2/?onlineId=4&checkin=2026-12-26&checkout=2026-12-28&numofroom=1&numofadult=2&numofchild=0&currency=EUR&lang=en&propertyId=518"]], "boat_links": [["Half-day speedboat from Tonsai, 9.2/10, $43 p.p.", "https://www.expedia.com/things-to-do/phi-phi-half-day-speedboat-tour-to-maya-bay-with-snorkel.a48575529.activity-details"]], "boat_note": "Meet 9:30 at Tonsai pier (hotel boat from Laem Tong, 30 min, price on request). Tour 10:00–14:00. It passes Monkey Bay: you can stay on the boat", "boat_day": 2}, "status": null, "by": null, "main": false, "gscore": null, "link": "https://reservation.outrigger.com/?chain=18497&hotel=95418&arrive=2026-12-24&depart=2026-12-26&adult=2&child=0&rooms=1&currency=EUR&locale=en-US"}, {"id": "outrigger", "base": "krabi", "name": "OUTRIGGER 1 night + Pakasai", "stars": 5, "score": 9.3, "reviews": 436, "area": "1 night at OUTRIGGER on quiet Laem Tong Beach, then 3 nights Pakasai. Keeps the free day in Bangkok", "chip": "Phi Phi option", "per_night": null, "plan": {"cin": "25 Dec", "cout": "29 Dec", "nights": 4, "lanes": {"Ludwig": [[0, 1, "Flight", "Ludwig lands"], [1, 2, "Bangkok"], [2, 3, "Phi Phi"], [3, 5, "Krabi"], [5, 6, "Boat", "Boat day"], [6, 7, "Flight", "Krabi → Bangkok"], [7, 13, "Bangkok"], [13, 14, "Flight", "Ludwig flies home"]], "Minjinni": [[0, 2, "Bangkok"], [2, 3, "Phi Phi"], [3, 5, "Krabi"], [5, 6, "Boat", "Boat day"], [6, 7, "Flight", "Krabi → Bangkok"], [7, 14, "Bangkok"]]}, "flights": [[0, "23 Dec", "Ludwig lands in Bangkok"], [1, "24 Dec", "Free day in Bangkok"], [2, "25 Dec", "07:40 leave home · 08:25 at DMK · 09:55 Thai Lion · 11:25 land Krabi · 11:55 private car to Krabi Town · 12:25–13:20 lunch · 14:00 speedboat · 15:30 OUTRIGGER beach, pool and sunset"], [3, "26 Dec", "Slow morning, pool, check out 12:00 (ask for later), lunch · 15:00 speedboat · 16:30 pier · 16:45 car · about 17:15 Pakasai"], [4, "27 Dec", "Free day"], [5, "28 Dec", "Boat day: pickup 8:00–8:30, boat 9:00, back about 16:30"], [6, "29 Dec", "Check out 12:00, lunch · 16:20 car · 18:35 Thai AirAsia · 20:00 land DMK · about 21:15 home"], [13, "5 Jan", "Ludwig flies home"]], "items": [{"item": "Bangkok Don Mueang (DMK) → Krabi, both", "detail": "Thai Lion Air nonstop, 25 Dec 09:55", "amt": 235, "est": false}, {"item": "Krabi → Bangkok Don Mueang (DMK), both", "detail": "Thai AirAsia nonstop, 29 Dec 18:35", "amt": 316, "est": false}, {"item": "Checked bags", "detail": "Budget fares, 1 bag each way", "amt": 50, "est": true}, {"item": "OUTRIGGER Phi Phi, 1 night", "detail": "25 – 26 Dec, deluxe garden villa, breakfast, member rate incl. 7% tax", "amt": 655, "est": false}, {"item": "Pakasai Resort, 3 nights", "detail": "26 – 29 Dec, Deluxe Grand, breakfast, own site", "amt": 1044, "est": false}, {"item": "Private cars and boats", "detail": "Bangkok taxis home ⇄ DMK (45 min), private cars in Krabi, speedboat Krabi → Laem Tong (~฿1,150 p.p.) and Laem Tong → Krabi", "amt": 242, "est": true}, {"item": "Phi Phi boat day, both", "detail": "Group speedboat from Ao Nang (GR Rungtawan, Viator) $51 p.p. + park fee ฿400 p.p. in cash", "amt": 110, "est": false}, {"item": "Food, drinks, small trips", "detail": "€100/day Phi Phi, €80/day Krabi, for two", "amt": 340, "est": true}], "notes": ["OUTRIGGER: deluxe garden villa, breakfast. Check-in 14:00, check-out 12:00", "Only one night on Phi Phi, so the boat day is from Krabi on a free day"], "place": "OUTRIGGER 1 night + Pakasai", "boat": "Maya Bay", "total": 2992, "title": "OUTRIGGER 1 night + Pakasai", "sub": "OUTRIGGER 1 night · Pakasai 3 nights", "boat_title": "Phi Phi day from Ao Nang on 28 Dec: Maya Bay, Pileh Lagoon, Viking Cave, Bamboo Island", "boat_imgs": ["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg/1280px-Emerald_water_at_Maya_Bay_Ko_Phi_Phi_Le.jpg", "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ao_Maya.jpg/1280px-Ao_Maya.jpg"], "boat_caps": ["Maya Bay · emerald water", "Maya Bay · cliffs"], "links": [["Book OUTRIGGER (own site)", "https://reservation.outrigger.com/?chain=18497&hotel=95418&arrive=2026-12-25&depart=2026-12-26&adult=2&child=0&rooms=1&currency=EUR&locale=en-US"], ["Book Pakasai (own site)", "https://reservation.pakasai.com/propertyibe2/?onlineId=4&checkin=2026-12-26&checkout=2026-12-29&numofroom=1&numofadult=2&numofchild=0&currency=EUR&lang=en&propertyId=518"]], "boat_links": [["Phi Phi group speedboat, 4.7★ (105 reviews), $51 p.p.", "https://www.viator.com/tours/Krabi/Phi-Phi-One-Day-Tour-by-Speed-Boat-from-Ao-Nang-Krabi/d348-188931P9"]], "boat_note": "Hotel pickup 8:00–8:30, boat leaves Nopparat Thara pier 9:00, back about 16:30. Lunch on Phi Phi included. There is a Monkey Beach stop: you can stay on the boat", "boat_day": 5}, "status": null, "by": null, "main": false, "gscore": null, "link": "https://reservation.outrigger.com/?chain=18497&hotel=95418&arrive=2026-12-25&depart=2026-12-26&adult=2&child=0&rooms=1&currency=EUR&locale=en-US"}], "checked_hotels": [["Pakasai Resort", "Ao Nang", "Own site only: €339–348/night (Deluxe Grand, breakfast). 29–31 Dec Deluxe Junior €304/night"], ["OUTRIGGER Phi Phi", "Phi Phi, Laem Tong", "Own site: free only 24–25 (€414+tax) and 25–26 (€612+tax). Sold out 26–31 Dec, also on Booking.com"]], "combos": [["Pakasai only", "25–29 Dec", 4, 1376, 551, 2487], ["OUTRIGGER 2 + Pakasai 2", "24–26 + 26–28 Dec", 4, 1794, 399, 2941], ["OUTRIGGER 1 + Pakasai 3", "25–26 + 26–29 Dec", 4, 1699, 551, 2992]], "tips": {"lanta": ["Book a speedboat tour with hotel pickup. Phi Phi is about 1 h away, the 4 Islands about 45 min", "4 Islands = Koh Ngai, Emerald Cave on Koh Mook, Koh Kradan, Koh Cheuk (about 7.5 h)", "Plan the boat day in the middle, so a weather change still leaves a free day"], "krabi": ["Phi Phi from Ao Nang by speedboat: about 1 h each way, about 7–8 h in total", "Krabi airport → Pakasai 43 min, airport → Klong Jilad pier 32 min, pier → Pakasai 29 min (Google Maps)", "Railay is 10 min by longtail from Ao Nang, easy for an afternoon"], "khaolak": ["Similan day tour: pickup around 7:00, speedboat 1.5 h each way, back around 16:00", "Park fee 500 THB p.p. Up to 3,325 visitors a day, so book early for December", "Koh Tachai is still closed. No overnight stays on the Similan Islands"], "all": ["Maya Bay is open 07:00–18:00 (closed 1 Aug – 30 Sep). No swimming: boats stop at Loh Samah Bay and you walk in on a boardwalk", "All Phi Phi group tours stop at or pass Monkey Beach. You can stay on the boat", "Speedboats can be bumpy. Take seasickness pills 30–60 min before", "Bring cash for park fees: ฿400 p.p.", "Book private cars ahead (airport pickup at Krabi airport). No tuk-tuks needed"]}, "checked": "8 Dec 2026", "hero": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Ao_Maya.jpg/1280px-Ao_Maya.jpg", "credits": ["Maya Bay: Vincent (public domain)", "Ko Kai & Ko Tub: kallerna (CC BY-SA 3.0)", "via Wikimedia Commons"]};
-const $ = id => document.getElementById(id);
-const eur = n => "€" + Math.round(n).toLocaleString("en-US");
+const MAP = q => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+const L = (t,u) => ` <a href="${u}" target="_blank" rel="noopener">(${t} ↗)</a>`;
+const TOWN = MAP("Into The Town Hotel Krabi"), TREE = MAP("High Tree Resort Krabi"), RAILAY = MAP("Railay Beach Krabi");
+const PP = "https://www.getyourguide.com/en-gb/phi-phi-islands-l9477/krabi-phi-phi-islands-speedboat-tour-with-buffet-lunch-t431598/";
+const HONG = "https://experiences.myrealtrip.com/products/5024217";
+const DAYS = [
+  ["25 Dec","Fly to Krabi · Railay beach","Fri",[
+    ["09:15","Leave home"],["10:05","Suvarnabhumi airport"],["11:35","Flight FD4402"],
+    ["13:00","Land in Krabi, car to hotel (23 min)"],["14:00","Into the town, drop bags, lunch"+L("map",TOWN)],
+    ["15:00","Car to Ao Nang, longtail to Railay"+L("map",RAILAY)],["Evening","Sunset, back to hotel"]]],
+  ["26 Dec","Phi Phi + Maya Bay tour","Sat",[
+    ["Morning","Hotel pickup (time on voucher), tour starts 08:00"+L("tour",PP)],
+    ["Day","Maya Bay, Pileh Lagoon, snorkel, lunch, Bamboo Island"],["Afternoon","Back at hotel"]]],
+  ["27 Dec","Hong Islands tour · move to High Tree","Sun",[
+    ["07:50","Hotel pickup in Krabi Town"+L("tour",HONG)],["15:00","Back, pick up bags"],
+    ["15:30","Car to High Tree (21 min)"+L("map",TREE)],["Evening","Pool, treehouse"]]],
+  ["28 Dec","Relax at High Tree","Mon",[
+    ["Day","Pool, maybe beach (Railay by longtail)"],["Note","Room change: Suite → Deluxe Balcony"]]],
+  ["29 Dec","Relax · fly home","Tue",[
+    ["Morning","Relax, maybe beach"],["11:00","Check out, lunch"],["14:15","Car to airport (30 min)"],
+    ["15:55","Flight FD4401"],["17:20","Land at Suvarnabhumi"]]]
+];
+const TOP=[0x5d,0x76,0x8f], BOT=[0x1f,0x7f,0xc4];
+const mix=(a,b,t)=>a.map((v,k)=>Math.round(v+(b[k]-v)*t));
+const rgba=(c,a)=>`rgba(${c.join(",")},${a})`;
+document.getElementById("tl").innerHTML = DAYS.map(([d,s,wd,steps],i)=>{ const c=mix(TOP,BOT,i/(DAYS.length-1)); return `
+  <div class="day" style="--c:rgb(${c.join(",")});--cl:${rgba(c,.13)};--cb:${rgba(c,.3)};--cs:${rgba(c,.35)}"><div class="date">${d}</div>
+    <details class="card"><summary><span class="sum">${s}<small>${wd}</small></span><span class="chev">▼</span></summary>
+      <ul class="steps">${steps.map(([t,x])=>`<li><b>${t}</b><span>${x}</span></li>`).join("")}</ul></details></div>`}).join("");
+
+/* ---------- editable data ---------- */
+const KEY = "krabi-vacation-v1";
+const DEF = {
+  notes: ["Book Phi Phi tour (26 Dec)", "Book Hong Islands tour (27 Dec)", "TBC: luggage + check-out on 27 Dec (tour day)"],
+  cost: [
+    {item:"Flights (Thai AirAsia)", by:"Ludwig", price:444},
+    {item:"Into the town, 25–27 Dec", by:"Minjinni", price:129},
+    {item:"High Tree, 27–28 Dec", by:"Minjinni", price:400},
+    {item:"High Tree, 28–29 Dec", by:"Minjinni", price:272}
+  ]
+};
+let S; try { S = JSON.parse(localStorage.getItem(KEY)) || DEF; } catch(e) { S = DEF; }
+S = JSON.parse(JSON.stringify(S));
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {} };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const COL = {lanta:"--c-lanta",krabi:"--c-krabi",khaolak:"--c-khaolak"};
-const PLACE = {"Bangkok":"--c-bkk","Krabi":"--c-krabi","Koh Lanta":"--c-lanta","Khao Lak":"--c-khaolak","Phi Phi":"--c-pp"};
-const baseOf = id => DATA.bases.find(b=>b.id===id);
-const hotelsOf = id => DATA.hotels.filter(h=>h.base===id);
-const minTotal = id => Math.min(...hotelsOf(id).filter(h=>h.plan).map(h=>h.plan.total));
-let cur = {base:null, hotel:null};
+const eur = n => "€" + Math.round(n).toLocaleString("en-US");
+let editNote = -1, editRow = -1;
 
-$("hero").src = DATA.hero;
-
-/* ---------- step 2 ---------- */
-function drawHotels(){
-  const hs = hotelsOf(cur.base).filter(h=>h.plan), ours = hs, hers = [];
-  const card = h => `<button class="hcard ${h.plan?"":"off"} ${h.id===cur.hotel?"on":""}" data-h="${h.id}" style="--bc:var(${COL[h.base]})">
-    <span class="tick"></span><h3>${esc(h.name)}</h3>
-    <div class="chips">${h.score?`<span class="chip score">${h.score} on Booking</span>`:""}${h.gscore?`<span class="chip score">${h.gscore} on Google</span>`:""}${h.chip==="Phi Phi option"?`<span class="chip" style="background:#e4eef6;color:#35648a;font-weight:500">Phi Phi</span>`:""}${h.plan&&h.plan.total===Math.min(...hs.map(x=>x.plan.total))?`<span class="chip mj" style="background:var(--accent-soft);color:var(--accent)">Cheapest</span>`:""}${h.stars?`<span class="chip star">${"★".repeat(h.stars)}</span>`:""}${h.by?`<span class="chip mj">♥ ${esc(h.by)}'s pick</span>`:""}</div>
-    <p class="area">${esc(h.area)}</p>
-    ${h.plan?`<div class="price"><span>${h.plan.nights} nights · ${esc(h.plan.cin)} – ${esc(h.plan.cout)}</span><b>${eur(h.plan.total)}</b></div>`
-            :`<p class="note">${esc(/Sold out/.test(h.status)?"Sold out for our dates":"Not on Booking.com")}</p>`}</button>`;
-  $("hotels").innerHTML = ours.map(card).join("") + (hers.length?`<p class="mj-h">Minjinni's finds</p>`+hers.map(card).join(""):"");
-  document.querySelectorAll(".hcard").forEach(c=>c.onclick=()=>{pickHotel(c.dataset.h); $("plan").scrollIntoView({behavior:"smooth",block:"start"})});
+function renderNotes(){
+  document.getElementById("notes").innerHTML = S.notes.map((n,i)=> i===editNote
+    ? `<li><input class="ed" id="ne" value="${esc(n)}"><button class="btn add" data-a="ns" data-i="${i}">Save</button></li>`
+    : `<li><span class="txt">${esc(n)}</span><button class="btn" data-a="ne" data-i="${i}">Edit</button><button class="btn del" data-a="nd" data-i="${i}">✕</button></li>`).join("");
+  const f = document.getElementById("ne"); if (f) { f.focus(); f.onkeydown = e => { if (e.key==="Enter") saveNote(editNote); }; }
 }
+function saveNote(i){ const v = document.getElementById("ne").value.trim(); if (v) S.notes[i] = v; else S.notes.splice(i,1); editNote = -1; save(); renderNotes(); }
 
-/* ---------- step 3 ---------- */
-const N = 14, dt = i => new Date(Date.UTC(2026,11,23+i));
-const dnum = i => dt(i).getUTCDate(), dlab = i => dt(i).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"});
-const seg = (s,from,to) => { const [a,b,place,label]=s, A=Math.max(a,from), B=Math.min(b,to), w=B-A, fl=place==="Flight", boat=place==="Boat";
-  const bg = fl ? "" : boat ? `background:var(--sun)` : `background:var(${PLACE[place]})`;
-  const txt = fl ? "✈" : boat ? "⛵" : (w>=2 || place!=="Bangkok") ? place : "";
-  return `<div class="seg ${fl?"flight":""} ${a<from?"cl":""} ${b>to?"cr":""}" title="${esc(fl?label:boat?label:place)}" style="grid-column:${A-from+2}/${B-from+2};${bg}">${esc(txt)}</div>`;};
-const axis = (from,to) => `<div class="axis" style="--n:${to-from}"><span></span>${Array.from({length:to-from},(_,k)=>{const i=from+k; return `<span class="${[1,8].includes(i)?"hi":""}">${(k===0||dnum(i)===1)?dlab(i):dnum(i)}</span>`}).join("")}</div>`;
-const tl = (p,from,to) => `<div class="tl">${axis(from,to)}${Object.keys(p.lanes).map(w=>`<div class="lane" style="--n:${to-from}"><span class="who">${esc(w)}</span>${p.lanes[w].filter(s=>s[1]>from&&s[0]<to).map(s=>seg(s,from,to)).join("")}</div>`).join("")}</div>`;
-function drawPlan(){
-  const h = DATA.hotels.find(x=>x.id===cur.hotel), b = baseOf(h.base), p = h.plan;
-  const btn = (h.plan&&h.plan.links) ? h.plan.links.map(([t,u])=>`<a class="book" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} <span aria-hidden="true">↗</span></a>`).join(" ")
-    : `<a class="book" href="${esc(h.link)}" target="_blank" rel="noopener">${/booking\.com/.test(h.link)?"See it on Booking.com":"Book on the hotel's website"} <span aria-hidden="true">↗</span></a>`;
-  if(!p){ $("plan").innerHTML = `<div class="plan-top"><div><h3>${esc(h.name)}</h3><p class="hn">${esc(h.by)}'s pick</p></div></div>
-     <div class="status"><p>${esc(h.status)}</p>${btn}</div>`; return; }
-  const boatDay = p.lanes.Ludwig.find(s=>s[2]==="Boat") || p.lanes.Ludwig.find(s=>s[2]==="Phi Phi");
-  $("plan").innerHTML = `<div class="plan-top" style="--bc:var(${COL[h.base]})">
-      <div><h3>${esc(p.title||b.name)}</h3><p class="hn">${esc(p.sub||h.name)} · ${esc(p.cin)} – ${esc(p.cout)}</p></div>
-      <div class="total"><b>${eur(p.total)}</b><small>for both, all in</small><br>${btn}</div></div>
-    <div class="plan-body">
-      <div class="facts">
-        <div class="fact"><b>${p.nights}</b><span>nights by<br>the beach</span></div>
-        <div class="fact"><b>1</b><span>boat day<br>${esc(dlab(p.boat_day ?? boatDay[0]))}</span></div>
-        <div class="fact"><b>13</b><span>nights<br>together</span></div>
-      </div>
-      <div><p class="sec-t">Boat day: ${esc(p.boat_title||b.boat)}</p>${p.boat_links?`<p style="margin:-4px 0 4px;font-size:.82rem">${p.boat_links.map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(l[0])} ↗</a>`).join(" · ")}</p>${p.boat_note?`<p style="margin:0 0 10px;font-size:.8rem;opacity:.75">${esc(p.boat_note)}</p>`:""}`:""}
-        <div class="boatday">${(p.boat_imgs||b.boat_imgs).map((u,k)=>`<figure><img src="${u}" alt="" loading="lazy"><figcaption>${esc((p.boat_caps||b.boat_caps)[k])}</figcaption></figure>`).join("")}</div></div>
-      <div><p class="sec-t">Day by day</p>
-        <div class="tl-desk">${tl(p,0,N)}</div><div class="tl-mob">${tl(p,0,7)}${tl(p,7,N)}</div>
-        <div class="legend">${[...new Set(p.lanes.Ludwig.map(s=>s[2]).filter(x=>PLACE[x]))].map(x=>`<span><i style="background:var(${PLACE[x]})"></i>${esc(x==="Krabi"?"Krabi coast":x)}</span>`).join("")}${p.lanes.Ludwig.some(x=>x[2]==="Boat")?`<span><i style="background:var(--sun)"></i>Boat day</span>`:""}<span><i style="background:var(--c-flight)"></i>Flight</span></div></div>
-      <div><p class="sec-t">Good to know</p><ul class="steps">
-        ${p.flights.map(f=>`<li><span>${esc(f[1])}</span>${esc(f[2])}</li>`).join("")}
-        ${p.notes.slice(0,2).map(n=>`<li><span>Note</span>${esc(n)}</li>`).join("")}</ul></div>
-    </div>`;
-  $("cost").innerHTML = `<table><thead><tr><th>Item</th><th>Detail</th><th class="r">Amount</th></tr></thead><tbody>
-    ${p.items.map(x=>`<tr class="${x.est?"est":""}"><td>${esc(x.item)}${x.est?' <span class="tag-est">EST.</span>':""}</td><td>${esc(x.detail)}</td><td class="r">${eur(x.amt)}</td></tr>`).join("")}
-    <tr class="sum"><td>Total for both · ${esc(h.name)}</td><td></td><td class="r">${eur(p.total)}</td></tr></tbody></table>`;
-  $("tips").innerHTML = [...DATA.tips[h.base], ...DATA.tips.all].map(t=>`<li>${esc(t)}</li>`).join("");
+function renderCost(){
+  const rows = S.cost.map((r,i)=> i===editRow
+    ? `<tr><td><input id="ci" value="${esc(r.item)}"></td><td><input id="cb" value="${esc(r.by)}"></td><td class="r"><input id="cp" type="number" value="${r.price}" style="width:80px"></td><td class="acts"><button class="btn add" data-a="cs" data-i="${i}">Save</button></td></tr>`
+    : `<tr><td>${esc(r.item)}</td><td>${esc(r.by)}</td><td class="r">${eur(r.price)}</td><td class="acts"><button class="btn" data-a="ce" data-i="${i}">Edit</button> <button class="btn del" data-a="cd" data-i="${i}">✕</button></td></tr>`).join("");
+  const total = S.cost.reduce((a,r)=>a+(+r.price||0),0);
+  document.getElementById("cost").innerHTML = rows +
+    `<tr class="tot"><td>Total</td><td></td><td class="r">${eur(total)}</td><td></td></tr>
+     <tr class="pp"><td>Per person</td><td></td><td class="r">${eur(total/2)}</td><td></td></tr>`;
+  const paid = {}; S.cost.forEach(r => paid[r.by] = (paid[r.by]||0) + (+r.price||0));
+  const l = paid["Ludwig"]||0, m = paid["Minjinni"]||0, diff = (m - l)/2;
+  document.getElementById("hint").textContent = Math.abs(diff) < 1 ? "" :
+    diff > 0 ? `Ludwig sends Minjinni the rest (about ${eur(diff)}) 🙂` : `Minjinni sends Ludwig the rest (about ${eur(-diff)}) 🙂`;
 }
+function saveRow(i){ S.cost[i] = {item:document.getElementById("ci").value.trim()||"Item", by:document.getElementById("cb").value.trim(), price:+document.getElementById("cp").value||0}; editRow = -1; save(); renderCost(); }
 
-/* ---------- state ---------- */
-function pickBase(id, hid){
-  cur.base = id;
-  const hs = hotelsOf(id);
-  cur.hotel = hid && hs.find(h=>h.id===hid) ? hid : hs[0].id;
-  drawHotels(); drawPlan(); sync();
-}
-function pickHotel(id){ cur.hotel = id; drawHotels(); drawPlan(); sync(); }
-function sync(){ if(location.hash.slice(1)!==cur.hotel) history.replaceState(null,"","#"+cur.hotel); }
-
-/* ---------- more ---------- */
-$("combos").innerHTML = `<thead><tr><th>Hotel</th><th>Dates</th><th class="r">Hotel</th><th class="r">Flights</th><th class="r">Total, all in</th></tr></thead><tbody>` + DATA.combos.map((c,i)=>`<tr class="${i===0?"sum":""}"><td>${esc(c[0])}</td><td>${esc(c[1])} · ${c[2]} nights</td><td class="r">${eur(c[3])}</td><td class="r">${eur(c[4])}</td><td class="r">${eur(c[5])}</td></tr>`).join("") + `</tbody>`;
-$("hchecked").innerHTML = `<thead><tr><th>Hotel</th><th>Where</th><th>Result</th></tr></thead><tbody>` + DATA.checked_hotels.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("") + `</tbody>`;
-$("credits").textContent = DATA.credits.join(" · ");
-
-const start = DATA.hotels.find(h=>h.id===location.hash.slice(1)) || DATA.hotels[0];
-pickBase(start.base, start.id);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const a = b.dataset.a, i = +b.dataset.i;
+  if (b.id==="addNote") { S.notes.push(""); editNote = S.notes.length-1; renderNotes(); return; }
+  if (b.id==="addRow") { S.cost.push({item:"",by:"",price:0}); editRow = S.cost.length-1; renderCost(); return; }
+  if (a==="ne") { editNote = i; renderNotes(); }
+  if (a==="ns") saveNote(i);
+  if (a==="nd") { S.notes.splice(i,1); save(); renderNotes(); }
+  if (a==="ce") { editRow = i; renderCost(); }
+  if (a==="cs") saveRow(i);
+  if (a==="cd") { S.cost.splice(i,1); save(); renderCost(); }
+});
+renderNotes(); renderCost();
 </script>
 </body>
 </html>
